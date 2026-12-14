@@ -115,6 +115,8 @@ class BimbinganController extends Controller
                     'hasLomba' => false,
                     'lombaTersedia' => $lombaTersedia,
                     'timList' => collect(),
+                    'selectedTim' => null,
+                    'pengajuan' => null,
                 ]);
             }
 

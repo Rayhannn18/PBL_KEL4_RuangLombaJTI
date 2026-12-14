@@ -750,6 +750,9 @@
     </div>
 
     @if($role === 'mahasiswa')
+        @php
+            $pengajuanAktif = $pengajuan ?? null;
+        @endphp
         <!-- Panduan Visual Urutan Alur Bimbingan Mahasiswa -->
         <div class="bimbingan-flow-strip">
             <div class="flow-step {{ $hasLomba ? 'completed' : 'active' }}">
@@ -760,9 +763,9 @@
                 </div>
             </div>
             <div class="flow-divider"><i class="bi bi-chevron-right"></i></div>
-            <div class="flow-step {{ !$hasLomba ? 'pending' : ($pengajuan && $pengajuan->status === 'disetujui' ? 'completed' : 'active') }}">
+            <div class="flow-step {{ !$hasLomba ? 'pending' : ($pengajuanAktif && $pengajuanAktif->status === 'disetujui' ? 'completed' : 'active') }}">
                 <span class="step-num">
-                    @if($pengajuan && $pengajuan->status === 'disetujui')
+                    @if($pengajuanAktif && $pengajuanAktif->status === 'disetujui')
                         <i class="bi bi-check-lg"></i>
                     @else
                         2
@@ -773,26 +776,26 @@
                     <span class="step-desc">
                         @if(!$hasLomba)
                             Terkunci (Butuh Tim)
-                        @elseif(!$pengajuan)
+                        @elseif(!$pengajuanAktif)
                             Belum Diajukan
-                        @elseif($pengajuan->status === 'menunggu')
+                        @elseif($pengajuanAktif->status === 'menunggu')
                             Menunggu Konfirmasi
-                        @elseif($pengajuan->status === 'ditolak')
+                        @elseif($pengajuanAktif->status === 'ditolak')
                             Pengajuan Ditolak
                         @else
-                            {{ Str::limit($pengajuan->dosen->nama ?? 'Disetujui', 20) }}
+                            {{ Str::limit($pengajuanAktif->dosen->nama ?? 'Disetujui', 20) }}
                         @endif
                     </span>
                 </div>
             </div>
             <div class="flow-divider"><i class="bi bi-chevron-right"></i></div>
-            <div class="flow-step {{ ($pengajuan && $pengajuan->status === 'disetujui') ? 'active' : 'pending' }}">
+            <div class="flow-step {{ ($pengajuanAktif && $pengajuanAktif->status === 'disetujui') ? 'active' : 'pending' }}">
                 <span class="step-num">3</span>
                 <div class="step-info">
                     <span class="step-title">3. Logbook &amp; Progres</span>
                     <span class="step-desc">
-                        @if($pengajuan && $pengajuan->status === 'disetujui')
-                            {{ ($pengajuan->logbook ?? collect())->count() }} Sesi Konsultasi
+                        @if($pengajuanAktif && $pengajuanAktif->status === 'disetujui')
+                            {{ ($pengajuanAktif->logbook ?? collect())->count() }} Sesi Konsultasi
                         @else
                             Terkunci (Butuh Dosen)
                         @endif
