@@ -42,13 +42,19 @@ class RuangLombaTest extends TestCase
     }
 
     /**
-     * Test Dashboard filter by year works
+     * Test Dashboard Analitik displays active summary KPIs, leaderboard, and progress monitoring
      */
-    public function test_dashboard_filter_by_year(): void
+    public function test_dashboard_displays_analytics_sections_and_seeded_achievements(): void
     {
-        $response = $this->get('/analitik?tahun=2026');
+        $response = $this->get('/analitik');
 
         $response->assertStatus(200);
-        $response->assertSee('Tahun 2026');
+        $response->assertSee('Tim Kompetisi');
+        $response->assertSee('Lomba Terbuka');
+        $response->assertSee('Mahasiswa Aktif');
+        $response->assertSee('Dosen Pembimbing');
+        $response->assertSee('Rekapitulasi Prestasi & Juara Terbaru', false);
+        $response->assertSee('Monitoring Progres Babak');
+        $response->assertSee('Garuda Tech SIB');
     }
 }

@@ -108,8 +108,8 @@ class BimbinganTest extends TestCase
         $response = $this->get('/bimbingan');
 
         $response->assertStatus(200);
-        $response->assertSee('Anda Belum Terdaftar dalam Tim Lomba');
-        $response->assertSee('Daftarkan Tim');
+        $response->assertSee('Modul Bimbingan Belum Aktif');
+        $response->assertSee('Bentuk Tim Baru');
         $response->assertSee('Lomba Terbuka yang Siap Diikuti');
     }
 
@@ -287,7 +287,8 @@ class BimbinganTest extends TestCase
         // 1. Pada tampilan, anggota melihat pesan hak akses khusus ketua & tidak melihat tombol submit
         $viewResponse = $this->get('/bimbingan');
         $viewResponse->assertStatus(200);
-        $viewResponse->assertSee('Hak Akses Khusus Ketua Tim');
+        $viewResponse->assertSee('Hak Pengajuan Dosen');
+        $viewResponse->assertSee('Pengajuan dosen pembimbing dilakukan oleh');
         $viewResponse->assertDontSee('Kirim Pengajuan Bimbingan');
 
         // 2. Pada submit POST, anggota ditolak dengan pesan error

@@ -448,8 +448,9 @@ class UploadCvTest extends TestCase
         $response->assertSee('Ajukan Diri Bergabung ke Tim');
         $response->assertSee('Tim Laman Gabung Solo');
         $response->assertSee($lomba->nama_lomba);
-        $response->assertSee('Frontend Developer');
-        $response->assertSee('Backend & Database Engineer', false);
+        $response->assertSee('Posisi/Bidang yang Dilamar');
+        $response->assertSee('Backend Developer / UI/UX / Data Analyst');
+        $response->assertSee('Pesan Singkat untuk Ketua');
         $response->assertSee('Format wajib: <strong>.PDF</strong>', false);
         $response->assertSee('2 MB');
     }

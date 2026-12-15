@@ -17,7 +17,7 @@ class AuthenticationTest extends TestCase
             'role' => 'mahasiswa',
             'name' => 'Muhammad Farhan',
             'nim_nip' => '2241720088',
-            'email' => 'farhan.muhammad@gmail.com',
+            'email' => 'farhan.muhammad@student.polinema.ac.id',
             'prodi' => 'D-IV Teknik Informatika',
             'angkatan' => '2022',
             'password' => 'Rahasia@123',
@@ -28,20 +28,22 @@ class AuthenticationTest extends TestCase
 
     public function test_login_and_register_pages_render(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Masuk ke Akun');
-        $this->get('/register')->assertOk()->assertSee('Buat Akun Baru');
+        $this->get('/login')->assertOk()->assertSee('Portal Masuk Sistem Monitoring & Analitik Lomba', false);
+        $this->get('/register')->assertOk()->assertSee('Pendaftaran Akun');
     }
 
     public function test_mahasiswa_can_register(): void
     {
         $this->post('/register', $this->mahasiswaPayload())->assertRedirect('/dashboard');
 
-        $user = User::where('email', 'farhan.muhammad@gmail.com')->firstOrFail();
+        $user = User::where('email', 'farhan.muhammad@student.polinema.ac.id')->firstOrFail();
         $this->assertSame(UserRole::Mahasiswa, $user->role);
         $this->assertSame('2241720088', $user->nim_nip);
         $this->assertSame('D-IV Teknik Informatika', $user->prodi);
         $this->assertSame(2022, $user->angkatan);
-        $this->assertAuthenticatedAs($user);
+        $this->assertAuthenticated();
+        $this->assertSame('2241720088', (string) auth()->user()->nim_nip);
+        $this->assertSame('farhan.muhammad@student.polinema.ac.id', auth()->user()->email);
     }
 
     public function test_dosen_can_register(): void
@@ -59,34 +61,42 @@ class AuthenticationTest extends TestCase
         $this->assertNull($dosen->angkatan);
     }
 
-    public function test_mahasiswa_must_use_non_campus_email(): void
+    public function test_mahasiswa_must_use_campus_email(): void
     {
-        $this->post('/register', $this->mahasiswaPayload(['email' => '2241720088@student.polinema.ac.id']))
+        $this->post('/register', $this->mahasiswaPayload(['email' => 'farhan.muhammad@gmail.com']))
             ->assertSessionHasErrors('email');
-        $this->post('/register', $this->mahasiswaPayload(['email' => 'budi@polinema.ac.id']))
+        $this->post('/register', $this->mahasiswaPayload(['email' => 'budi.santoso@yahoo.com']))
             ->assertSessionHasErrors('email');
         $this->assertDatabaseCount('users', 0);
 
-        $this->post('/register', $this->mahasiswaPayload(['email' => 'budi.santoso@gmail.com']))
+        $this->post('/register', $this->mahasiswaPayload(['email' => '2241720088@student.polinema.ac.id']))
             ->assertRedirect('/dashboard');
     }
 
-    public function test_dosen_can_use_any_email(): void
+    public function test_dosen_must_use_campus_email_and_redirects_to_profil(): void
     {
         $this->post('/register', $this->mahasiswaPayload([
             'role' => 'dosen',
             'name' => 'Dr. Andi Wijaya, S.T., M.T.',
             'nim_nip' => '198010102005012001',
             'email' => 'andi.wijaya@gmail.com',
-        ]))->assertRedirect('/dashboard');
+        ]))->assertSessionHasErrors('email');
+        $this->assertDatabaseCount('users', 0);
 
-        $this->assertDatabaseHas('users', ['email' => 'andi.wijaya@gmail.com', 'role' => 'dosen']);
+        $this->post('/register', $this->mahasiswaPayload([
+            'role' => 'dosen',
+            'name' => 'Dr. Andi Wijaya, S.T., M.T.',
+            'nim_nip' => '198010102005012001',
+            'email' => 'andi.wijaya@polinema.ac.id',
+        ]))->assertRedirect(route('dosen.profil'));
+
+        $this->assertDatabaseHas('users', ['email' => 'andi.wijaya@polinema.ac.id', 'role' => 'dosen']);
     }
 
     public function test_dosen_nip_must_be_exactly_18_digits(): void
     {
         $dosen = fn (string $nip) => $this->mahasiswaPayload([
-            'role' => 'dosen', 'nim_nip' => $nip, 'email' => 'andi.wijaya@gmail.com',
+            'role' => 'dosen', 'nim_nip' => $nip, 'email' => 'andi.wijaya@polinema.ac.id',
         ]);
 
         $this->post('/register', $dosen('12345'))->assertSessionHasErrors('nim_nip');
@@ -94,7 +104,7 @@ class AuthenticationTest extends TestCase
         $this->post('/register', $dosen('19801010200501200A'))->assertSessionHasErrors('nim_nip');   // ada huruf
         $this->assertDatabaseCount('users', 0);
 
-        $this->post('/register', $dosen('198010102005012001'))->assertRedirect('/dashboard');
+        $this->post('/register', $dosen('198010102005012001'))->assertRedirect(route('dosen.profil'));
     }
 
     public function test_registration_requires_terms_and_matching_password(): void
@@ -148,7 +158,7 @@ class AuthenticationTest extends TestCase
 
     public function test_duplicate_nim_or_email_is_rejected(): void
     {
-        $this->post('/register', $this->mahasiswaPayload());
+        $this->post('/register', $this->mahasiswaPayload())->assertRedirect('/dashboard');
         auth()->logout();
 
         $this->post('/register', $this->mahasiswaPayload())->assertSessionHasErrors(['email', 'nim_nip']);
@@ -159,18 +169,18 @@ class AuthenticationTest extends TestCase
         $this->post('/register', $this->mahasiswaPayload(['role' => 'admin']))
             ->assertSessionHasErrors('role');
         $this->assertGuest();
-        $this->assertDatabaseMissing('users', ['email' => 'farhan.muhammad@gmail.com']);
+        $this->assertDatabaseMissing('users', ['email' => 'farhan.muhammad@student.polinema.ac.id']);
     }
 
     public function test_user_can_login_with_email_or_nim(): void
     {
         $user = User::factory()->create([
-            'email' => 'farhan.muhammad@gmail.com',
+            'email' => 'farhan.muhammad@student.polinema.ac.id',
             'nim_nip' => '2241720088',
             'password' => 'rahasia123',
         ]);
 
-        $this->post('/login', ['role' => 'mahasiswa', 'login' => 'farhan.muhammad@gmail.com', 'password' => 'rahasia123'])
+        $this->post('/login', ['role' => 'mahasiswa', 'login' => 'farhan.muhammad@student.polinema.ac.id', 'password' => 'rahasia123'])
             ->assertRedirect('/dashboard');
         $this->assertAuthenticatedAs($user);
 
@@ -185,9 +195,9 @@ class AuthenticationTest extends TestCase
     public function test_login_page_shows_three_roles(): void
     {
         $this->get('/login')->assertOk()
-            ->assertSee('value="mahasiswa"', false)
-            ->assertSee('value="dosen"', false)
-            ->assertSee('value="admin"', false);
+            ->assertSee('data-role="mahasiswa"', false)
+            ->assertSee('data-role="dosen"', false)
+            ->assertSee('data-role="admin"', false);
     }
 
     public function test_login_requires_role(): void
@@ -224,7 +234,7 @@ class AuthenticationTest extends TestCase
         $admin = User::factory()->admin()->create(['email' => 'admin@ruanglombajti.test', 'password' => 'rahasia123']);
 
         $this->post('/login', ['role' => 'admin', 'login' => 'admin@ruanglombajti.test', 'password' => 'rahasia123'])
-            ->assertRedirect('/dashboard');
+            ->assertRedirect(route('admin.index'));
         $this->assertAuthenticatedAs($admin);
         $this->post('/logout');
 
@@ -273,10 +283,15 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_dashboard_requires_authentication(): void
+    public function test_protected_routes_require_authentication_while_dashboard_is_public(): void
     {
-        $this->get('/dashboard')->assertRedirect('/login');
-        $this->actingAs(User::factory()->create())->get('/dashboard')->assertOk();
-        $this->actingAs(User::factory()->create())->get('/login')->assertRedirect('/dashboard');
+        $this->get('/dashboard')->assertOk();
+        $this->get('/tim')->assertRedirect('/login');
+        $this->get('/bimbingan')->assertRedirect('/login');
+        $this->get('/profil')->assertRedirect('/login');
+
+        $user = User::factory()->create();
+        $this->actingAs($user)->get('/profil')->assertOk();
+        $this->actingAs($user)->get('/login')->assertRedirect('/dashboard');
     }
 }

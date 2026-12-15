@@ -217,8 +217,10 @@ class PendaftaranKetuaTimTest extends TestCase
         $this->actingAsAdmin();
         $rejectResponse = $this->post(route('admin.tim.verifikasi', ['id' => $tim->id_tim]), [
             'status' => 'ditolak',
+            'alasan_penolakan' => 'Persyaratan administrasi dan kelengkapan tim belum memenuhi kriteria.',
         ]);
         $rejectResponse->assertRedirect(route('admin.index', ['tab' => 'tim']));
+        $rejectResponse->assertSessionHasNoErrors();
 
         // Verifikasi database: Tim ditolak & AnggotaTim ditolak
         $tim->refresh();

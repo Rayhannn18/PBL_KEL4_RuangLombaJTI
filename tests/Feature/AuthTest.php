@@ -54,11 +54,11 @@ class AuthTest extends TestCase
 
         $response = $this->post('/login', [
             'role' => 'mahasiswa',
-            'identifier' => $mahasiswa->nim,
+            'login' => $mahasiswa->nim,
             'password' => 'password123',
         ]);
 
-        $response->assertRedirect(route('dashboard.analitik'));
+        $response->assertRedirect(route('dashboard'));
         $this->assertTrue(session()->has('auth_user'));
         $this->assertEquals($mahasiswa->nama, session('auth_user')['nama']);
     }
@@ -70,7 +70,7 @@ class AuthTest extends TestCase
     {
         $response = $this->post('/login', [
             'role' => 'mahasiswa',
-            'identifier' => 'wrongnim',
+            'login' => 'wrongnim',
             'password' => 'wrongpassword',
         ]);
 
@@ -84,21 +84,28 @@ class AuthTest extends TestCase
     public function test_mahasiswa_can_register(): void
     {
         $payload = [
-            'nim' => '244107069999',
-            'nama' => 'Budi Santoso',
-            'email_kampus' => 'budi.santoso@student.polinema.ac.id',
+            'role' => 'mahasiswa',
+            'nim_nip' => '244107069999',
+            'name' => 'Budi Santoso',
+            'email' => 'budi.santoso@student.polinema.ac.id',
             'prodi' => 'D-IV Sistem Informasi Bisnis',
             'angkatan' => 2024,
-            'password' => 'password123',
-            'password_confirmation' => 'password123',
+            'password' => 'Pass@123',
+            'password_confirmation' => 'Pass@123',
+            'terms' => '1',
         ];
 
         $response = $this->post('/register', $payload);
 
-        $response->assertRedirect(route('dashboard.analitik'));
+        $response->assertRedirect(route('dashboard'));
         $this->assertDatabaseHas('mahasiswa', [
             'nim' => '244107069999',
             'nama' => 'Budi Santoso',
+        ]);
+        $this->assertDatabaseHas('users', [
+            'nim_nip' => '244107069999',
+            'email' => 'budi.santoso@student.polinema.ac.id',
+            'role' => 'mahasiswa',
         ]);
         $this->assertTrue(session()->has('auth_user'));
     }
@@ -112,27 +119,38 @@ class AuthTest extends TestCase
 
         $response = $this->post('/login', [
             'role' => 'dosen',
-            'identifier' => $dosen->email_kampus,
+            'login' => $dosen->email_kampus,
             'password' => 'password123',
         ]);
 
-        $response->assertRedirect(route('dashboard.analitik'));
+        $response->assertRedirect(route('dashboard'));
         $this->assertTrue(session()->has('auth_user'));
         $this->assertEquals('dosen', session('auth_user')['role']);
     }
 
     /**
-     * Test Auto-detection login works if user inputs email directly without switching role tab
+     * Test login rejects mismatched role tab and redirects admin when matching role tab is selected
      */
-    public function test_auto_detection_login_works(): void
+    public function test_wrong_role_tab_is_rejected_and_admin_tab_redirects_to_admin(): void
     {
-        $response = $this->post('/login', [
+        $mismatchResponse = $this->from('/login')->post('/login', [
             'role' => 'mahasiswa',
-            'identifier' => 'admin.jti@polinema.ac.id',
+            'login' => 'admin.jti@polinema.ac.id',
             'password' => 'password123',
         ]);
 
-        $response->assertRedirect(route('admin.index'));
+        $mismatchResponse->assertRedirect('/login');
+        $mismatchResponse->assertSessionHasErrors('login');
+        $mismatchResponse->assertSessionHas('error', 'Akun terdaftar sebagai peran Admin. Silakan pilih tab peran Admin.');
+        $this->assertFalse(session()->has('auth_user'));
+
+        $adminResponse = $this->post('/login', [
+            'role' => 'admin',
+            'login' => 'admin.jti@polinema.ac.id',
+            'password' => 'password123',
+        ]);
+
+        $adminResponse->assertRedirect(route('admin.index'));
         $this->assertTrue(session()->has('auth_user'));
         $this->assertEquals('admin', session('auth_user')['role']);
     }
