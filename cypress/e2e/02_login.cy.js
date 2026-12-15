@@ -1,11 +1,16 @@
 /**
- * Test Suite: Login Multi-Aktor & Keamanan Sesi
- * Modul: Login (Berdasarkan Dokumen Pengujian Software Testing PBL)
- * Test Cases: TC_LOGIN_001 s/d TC_LOGIN_012
+ * Test Suite: Login Multi-Aktor, Keamanan Sesi & SSO Polinema
+ * Modul: Login - RuangLombaJTI
+ * Test Cases: TC_LOGIN_001 s/d TC_LOGIN_013
  */
 
-describe('Modul Login - RuangLombaJTI', () => {
+describe('Modul Login & SSO - RuangLombaJTI', () => {
+  before(() => {
+    cy.resetAppState();
+  });
+
   beforeEach(() => {
+    cy.clearRateLimit();
     cy.visit('/login');
   });
 
@@ -15,7 +20,6 @@ describe('Modul Login - RuangLombaJTI', () => {
     cy.get('input[name="password"]').type('password123');
     cy.get('button[type="submit"]').click();
 
-    // Berhasil masuk ke dashboard
     cy.url().should('not.include', '/login');
     cy.contains('Dashboard Analitik').should('be.visible');
     cy.contains('Sastra Maheva Zaky').should('be.visible');
@@ -28,7 +32,6 @@ describe('Modul Login - RuangLombaJTI', () => {
     cy.get('input[name="password"]').type('passwordsalah');
     cy.get('button[type="submit"]').click();
 
-    // Menolak login dan menampilkan pesan kesalahan
     cy.get('.alert-danger').should('be.visible');
     cy.contains('Kata sandi salah').should('be.visible');
     cy.url().should('include', '/login');
@@ -54,31 +57,28 @@ describe('Modul Login - RuangLombaJTI', () => {
     cy.url().should('include', '/login');
   });
 
-  it('TC_LOGIN_005 - Memeriksa login dosen dengan data valid', () => {
+  it('TC_LOGIN_005 - Memeriksa login dosen dengan email kampus & password valid', () => {
     cy.contains('.role-tab-btn', 'Dosen').click();
     cy.get('input[name="login"]').type('ade.ismail@polinema.ac.id');
     cy.get('input[name="password"]').type('password123');
     cy.get('button[type="submit"]').click();
 
-    // Dosen berhasil masuk ke dashboard
     cy.url().should('not.include', '/login');
     cy.contains('Ade Ismail').should('be.visible');
     cy.contains('Dosen').should('be.visible');
   });
 
-  it('TC_LOGIN_006 - Memeriksa login admin dengan data valid', () => {
+  it('TC_LOGIN_006 - Memeriksa login admin dengan email & password valid', () => {
     cy.contains('.role-tab-btn', 'Admin JTI').click();
     cy.get('input[name="login"]').type('admin.jti@polinema.ac.id');
     cy.get('input[name="password"]').type('password123');
     cy.get('button[type="submit"]').click();
 
-    // Admin berhasil masuk ke dashboard admin
     cy.url().should('include', '/admin');
     cy.contains('Panel Administrator').should('be.visible');
   });
 
   it('TC_LOGIN_007 - Memeriksa login default tanpa mengganti tab role', () => {
-    // Default role terpasang 'mahasiswa'
     cy.get('input#roleInput').should('have.value', 'mahasiswa');
     cy.get('input[name="login"]').type('244107060116');
     cy.get('input[name="password"]').type('password123');
@@ -89,13 +89,11 @@ describe('Modul Login - RuangLombaJTI', () => {
   });
 
   it('TC_LOGIN_008 - Memeriksa login dengan input akun yang berbeda role', () => {
-    // Memilih tab Dosen tetapi mengisi kredensial Mahasiswa
     cy.contains('.role-tab-btn', 'Dosen').click();
     cy.get('input[name="login"]').type('244107060116');
     cy.get('input[name="password"]').type('password123');
     cy.get('button[type="submit"]').click();
 
-    // Sistem mendeteksi role tidak sesuai dan menampilkan peringatan
     cy.get('.alert-danger').should('be.visible');
     cy.url().should('include', '/login');
   });
@@ -118,28 +116,31 @@ describe('Modul Login - RuangLombaJTI', () => {
 
   it('TC_LOGIN_011 - Memeriksa fitur tampil/sembunyikan password', () => {
     cy.get('#passwordInput').type('passwordRahasia123');
-
-    // Awalnya input bertipe 'password'
     cy.get('#passwordInput').should('have.attr', 'type', 'password');
 
-    // Klik tombol mata untuk menampilkan password
     cy.get('.password-toggle').click();
     cy.get('#passwordInput').should('have.attr', 'type', 'text');
 
-    // Klik kembali untuk menyembunyikan
     cy.get('.password-toggle').click();
     cy.get('#passwordInput').should('have.attr', 'type', 'password');
   });
 
-  it('TC_LOGIN_012 - Memeriksa akses dashboard tanpa login (Defect Report PBL)', () => {
+  it('TC_LOGIN_012 - Memeriksa akses dashboard analitik publik tanpa login', () => {
     cy.visit('/');
-    cy.url().then((url) => {
-      if (url.includes('/login')) {
-        cy.log('Sistem mengamankan dashboard, pengguna diarahkan ke login');
-      } else {
-        cy.log('Catatan PBL: Dashboard Analitik saat ini bersifat open publik');
-        cy.contains('Dashboard Analitik').should('be.visible');
-      }
-    });
+    cy.contains('Dashboard Analitik').should('be.visible');
+  });
+
+  it('TC_LOGIN_013 - Memeriksa login mahasiswa melalui Portal SSO Polinema (SIAKAD)', () => {
+    cy.contains('a', 'Polinema').click();
+    cy.url().should('include', '/auth/sso/polinema');
+    cy.contains('POLITEKNIK NEGERI MALANG').should('be.visible');
+
+    cy.get('input[name="nim"]').type('244107060116');
+    cy.get('input[name="password"]').type('password123');
+    cy.get('button.btn-sso-submit').click();
+
+    cy.url().should('not.include', '/auth/sso/polinema');
+    cy.contains('Dashboard Analitik').should('be.visible');
+    cy.contains('Sastra Maheva Zaky').should('be.visible');
   });
 });

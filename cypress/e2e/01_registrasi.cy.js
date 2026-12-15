@@ -1,11 +1,16 @@
 /**
- * Test Suite: Registrasi Akun Mahasiswa
- * Modul: Registrasi (Berdasarkan Dokumen Pengujian Software Testing PBL)
- * Test Cases: TC_REG_001 s/d TC_REG_010
+ * Test Suite: Registrasi Akun Mahasiswa & Validasi Real-Time Password
+ * Modul: Registrasi - RuangLombaJTI
+ * Test Cases: TC_REG_001 s/d TC_REG_012
  */
 
 describe('Modul Registrasi - RuangLombaJTI', () => {
+  before(() => {
+    cy.resetAppState();
+  });
+
   beforeEach(() => {
+    cy.clearRateLimit();
     cy.visit('/register');
   });
 
@@ -25,7 +30,6 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
 
     cy.get('button[type="submit"]').contains('Daftarkan Akun Mahasiswa').click();
 
-    // Sistem mengarahkan pengguna ke halaman utama/dashboard dengan sesi login aktif
     cy.url().should('not.include', '/register');
     cy.contains('Dashboard Analitik').should('be.visible');
     cy.contains('Mahasiswa Cypress Test').should('be.visible');
@@ -42,7 +46,6 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
 
     cy.get('button[type="submit"]').click();
 
-    // Validasi browser (HTML5 required) aktif dan URL tetap di register
     cy.get('input[name="nim_nip"]:invalid').should('exist');
     cy.url().should('include', '/register');
   });
@@ -80,7 +83,7 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
   it('TC_REG_005 - Memeriksa registrasi dengan format email tidak valid', () => {
     cy.get('input[name="nim_nip"]').type('264107060099');
     cy.get('input[name="name"]').type('Mahasiswa Test');
-    cy.get('input[name="email"]').type('sastrazaky23gmail.com'); // tanpa @
+    cy.get('input[name="email"]').type('sastrazaky23gmail.com');
     cy.get('select[name="prodi"]').select('D-IV Sistem Informasi Bisnis');
     cy.get('select[name="angkatan"]').select('2024');
     cy.get('input[name="password"]').type('CypressPass123!');
@@ -97,7 +100,6 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
     cy.get('input[name="nim_nip"]').type('264107060099');
     cy.get('input[name="name"]').type('Mahasiswa Test');
     cy.get('input[name="email"]').type('test.prodi@student.polinema.ac.id');
-    // Tidak memilih program studi
     cy.get('select[name="angkatan"]').select('2024');
     cy.get('input[name="password"]').type('CypressPass123!');
     cy.get('input[name="password_confirmation"]').type('CypressPass123!');
@@ -109,36 +111,43 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
     cy.url().should('include', '/register');
   });
 
-  it('TC_REG_007 - Memeriksa registrasi dengan password kurang dari 6 karakter', () => {
+  it('TC_REG_007 - Validasi real-time & pre-submit guard menolak password < 6 karakter tanpa reload', () => {
     cy.get('input[name="nim_nip"]').type('264107060099');
     cy.get('input[name="name"]').type('Mahasiswa Test');
     cy.get('input[name="email"]').type('test.pwd@student.polinema.ac.id');
     cy.get('select[name="prodi"]').select('D-IV Sistem Informasi Bisnis');
     cy.get('select[name="angkatan"]').select('2024');
-    cy.get('input[name="password"]').type('12345'); // Kurang dari 6 karakter
+    cy.get('input[name="password"]').type('12345');
     cy.get('input[name="password_confirmation"]').type('12345');
     cy.get('input[name="terms"]').check();
 
+    // Checklist real-time langsung menandai error sebelum submit
+    cy.get('#rule-length').should('have.class', 'rule-invalid');
+    cy.get('#rule-letter').should('have.class', 'rule-invalid');
+    cy.get('#rule-special').should('have.class', 'rule-invalid');
+
     cy.get('button[type="submit"]').click();
 
-    // Sistem menolak registrasi dan menampilkan validasi error
-    cy.get('.alert-danger').should('be.visible');
+    cy.get('#passwordRulesBox').should('have.class', 'pulse-warning');
     cy.url().should('include', '/register');
   });
 
-  it('TC_REG_008 - Memeriksa konfirmasi password yang tidak sesuai', () => {
+  it('TC_REG_008 - Validasi real-time menolak konfirmasi password yang tidak sesuai', () => {
     cy.get('input[name="nim_nip"]').type('264107060099');
     cy.get('input[name="name"]').type('Mahasiswa Test');
     cy.get('input[name="email"]').type('test.mismatch@student.polinema.ac.id');
     cy.get('select[name="prodi"]').select('D-IV Sistem Informasi Bisnis');
     cy.get('select[name="angkatan"]').select('2024');
     cy.get('input[name="password"]').type('CypressPass123!');
-    cy.get('input[name="password_confirmation"]').type('CypressPass999!'); // Tidak cocok
+    cy.get('input[name="password_confirmation"]').type('CypressPass999!');
     cy.get('input[name="terms"]').check();
+
+    cy.get('#rule-match').should('have.class', 'rule-invalid');
+    cy.get('#pwdStrengthLabel').should('contain', 'Kuat (Cek Ulang)');
 
     cy.get('button[type="submit"]').click();
 
-    cy.get('.alert-danger').should('be.visible');
+    cy.get('#passwordRulesBox').should('have.class', 'pulse-warning');
     cy.url().should('include', '/register');
   });
 
@@ -146,7 +155,7 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
     const uniqueId = Date.now().toString().slice(-6);
     cy.get('input[name="nim_nip"]').type('264107' + uniqueId);
     cy.get('input[name="name"]').type('Mahasiswa Duplikat Email');
-    cy.get('input[name="email"]').type('sastra.maheva@student.polinema.ac.id'); // Email sudah ada
+    cy.get('input[name="email"]').type('sastra.maheva@student.polinema.ac.id');
     cy.get('select[name="prodi"]').select('D-IV Sistem Informasi Bisnis');
     cy.get('select[name="angkatan"]').select('2024');
     cy.get('input[name="password"]').type('CypressPass123!');
@@ -155,14 +164,13 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
 
     cy.get('button[type="submit"]').click();
 
-    // Sistem menolak pendaftaran
     cy.get('.alert-danger').should('be.visible');
     cy.url().should('include', '/register');
   });
 
   it('TC_REG_010 - Memeriksa registrasi menggunakan NIM yang sudah terdaftar', () => {
     const uniqueId = Date.now().toString().slice(-6);
-    cy.get('input[name="nim_nip"]').type('244107060116'); // NIM sudah ada
+    cy.get('input[name="nim_nip"]').type('244107060116');
     cy.get('input[name="name"]').type('Mahasiswa Duplikat NIM');
     cy.get('input[name="email"]').type(`unik${uniqueId}@student.polinema.ac.id`);
     cy.get('select[name="prodi"]').select('D-IV Sistem Informasi Bisnis');
@@ -173,8 +181,44 @@ describe('Modul Registrasi - RuangLombaJTI', () => {
 
     cy.get('button[type="submit"]').click();
 
-    // Sistem menolak pendaftaran
     cy.get('.alert-danger').should('be.visible');
     cy.url().should('include', '/register');
+  });
+
+  it('TC_REG_011 - Indikator ketentuan & kekuatan password real-time berubah hijau saat syarat terpenuhi', () => {
+    cy.get('#passwordRulesBox').should('be.visible');
+    cy.get('#pwdStrengthLabel').should('contain', 'Belum diisi');
+
+    cy.get('input[name="password"]').type('abc');
+    cy.get('#rule-length').should('have.class', 'rule-invalid');
+    cy.get('#rule-letter').should('have.class', 'rule-valid');
+    cy.get('#pwdStrengthLabel').should('contain', 'Lemah');
+
+    cy.get('input[name="password"]').clear().type('Polinema@2026');
+    cy.get('input[name="password_confirmation"]').type('Polinema@2026');
+
+    cy.get('#rule-length').should('have.class', 'rule-valid');
+    cy.get('#rule-letter').should('have.class', 'rule-valid');
+    cy.get('#rule-special').should('have.class', 'rule-valid');
+    cy.get('#rule-match').should('have.class', 'rule-valid');
+    cy.get('#pwdStrengthLabel').should('contain', 'Kuat & Cocok');
+  });
+
+  it('TC_REG_012 - Registrasi dengan email non-Polinema ditolak dan nilai input lama tetap tersimpan', () => {
+    cy.get('input[name="nim_nip"]').type('264107060888');
+    cy.get('input[name="name"]').type('Mahasiswa Gmail');
+    cy.get('input[name="email"]').type('bukan.polinema@gmail.com');
+    cy.get('select[name="prodi"]').select('D-IV Teknik Informatika');
+    cy.get('select[name="angkatan"]').select('2025');
+    cy.get('input[name="password"]').type('CypressPass123!');
+    cy.get('input[name="password_confirmation"]').type('CypressPass123!');
+    cy.get('input[name="terms"]').check();
+
+    cy.get('button[type="submit"]').click();
+
+    cy.get('.alert-danger').should('be.visible').and('contain', 'polinema.ac.id');
+    cy.get('input[name="nim_nip"]').should('have.value', '264107060888');
+    cy.get('input[name="name"]').should('have.value', 'Mahasiswa Gmail');
+    cy.get('input[name="email"]').should('have.value', 'bukan.polinema@gmail.com');
   });
 });
