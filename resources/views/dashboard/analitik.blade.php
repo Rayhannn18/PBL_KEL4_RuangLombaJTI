@@ -1780,9 +1780,9 @@
                 btnResetGlobalFilter.classList.toggle('bg-[#FEF2F2]', isActive);
                 btnResetGlobalFilter.classList.toggle('text-[#991B1B]', isActive);
                 btnResetGlobalFilter.classList.toggle('hover:bg-[#FEE2E2]', isActive);
-                btnResetGlobalFilter.classList.toggle('border-[#CBD5E1]', !isActive);
-                btnResetGlobalFilter.classList.toggle('bg-[#F8FAFC]', !isActive);
-                btnResetGlobalFilter.classList.toggle('text-[#475569]', !isActive);
+                btnResetGlobalFilter.classList.toggle('border-[#E2E8F0]', !isActive);
+                btnResetGlobalFilter.classList.toggle('bg-[#F1F5F9]', !isActive);
+                btnResetGlobalFilter.classList.toggle('text-[#0F172A]', !isActive);
                 btnResetGlobalFilter.classList.toggle('hover:bg-[#E2E8F0]', !isActive);
             }
 
@@ -1798,14 +1798,14 @@
             activeFilterBadgesWrap.classList.add('flex');
 
             const badgeDefs = [
-                { key: 'tahun', val: tahun, label: 'Tahun: ' + tahun, cls: 'bg-[#DBEAFE] text-[#1E40AF]' },
-                { key: 'prodi', val: prodi, label: 'Prodi: ' + prodi, cls: 'bg-[#CCFBF1] text-[#0F766E]' },
-                { key: 'tingkat', val: tingkat, label: 'Tingkat: ' + tingkat, cls: 'bg-[#FEF3C7] text-[#92400E]' },
+                { key: 'tahun', val: tahun, label: 'Tahun: ' + tahun, cls: 'bg-[#DBEAFE] text-[#1E40AF] border border-solid border-[#BFDBFE]' },
+                { key: 'prodi', val: prodi, label: 'Prodi: ' + prodi, cls: 'bg-[#CCFBF1] text-[#0F766E] border border-solid border-[#99F6E4]' },
+                { key: 'tingkat', val: tingkat, label: 'Tingkat: ' + tingkat, cls: resolveTingkatBadgeClass(tingkat) },
             ];
             badgeDefs.forEach(function (def) {
                 if (def.val === 'semua') return;
                 const span = document.createElement('span');
-                span.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold ' + def.cls;
+                span.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-bold leading-none ' + def.cls;
                 span.textContent = def.label;
                 activeFilterBadgesList.appendChild(span);
             });

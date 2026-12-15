@@ -8,5 +8,11 @@ NIXPACKS_NODE_VERSION = "22"
 cmds = [
     "mkdir -p /var/log/nginx && mkdir -p /var/cache/nginx",
     "composer install --ignore-platform-reqs",
-    "npm install"
+    "npm install --include=dev"
+]
+
+[phases.build]
+cmds = [
+    "...",
+    "npm run build"
 ]
