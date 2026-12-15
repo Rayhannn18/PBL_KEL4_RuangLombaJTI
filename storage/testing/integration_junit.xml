@@ -1,0 +1,1610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="CLI Arguments" tests="12" assertions="181" errors="0" failures="1" skipped="0" time="6.143868">
+    <testsuite name="Tests\Feature\Integration\SiklusKompetisiPrestasiTest" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusKompetisiPrestasiTest.php" tests="3" assertions="34" errors="0" failures="0" skipped="0" time="2.694843">
+      <testcase name="test_e2e_mahasiswa_ajukan_lomba_diverifikasi_admin_hingga_tampil_di_katalog" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusKompetisiPrestasiTest.php" line="101" class="Tests\Feature\Integration\SiklusKompetisiPrestasiTest" classname="Tests.Feature.Integration.SiklusKompetisiPrestasiTest" assertions="10" time="1.744822"/>
+      <testcase name="test_e2e_pembentukan_tim_persetujuan_admin_rekrutmen_anggota_hingga_bimbingan_dosen" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusKompetisiPrestasiTest.php" line="152" class="Tests\Feature\Integration\SiklusKompetisiPrestasiTest" classname="Tests.Feature.Integration.SiklusKompetisiPrestasiTest" assertions="12" time="0.395951"/>
+      <testcase name="test_e2e_logbook_progres_final_juara_divalidasi_dosen_tersinkron_ke_prestasi_dan_analitik" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusKompetisiPrestasiTest.php" line="250" class="Tests\Feature\Integration\SiklusKompetisiPrestasiTest" classname="Tests.Feature.Integration.SiklusKompetisiPrestasiTest" assertions="12" time="0.554070"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" tests="6" assertions="122" errors="0" failures="1" skipped="0" time="1.959847">
+      <testcase name="test_e2e_prasyarat_bimbingan_tim_menunggu_ditolak_lalu_berhasil_setelah_disetujui_admin" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" line="161" class="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" classname="Tests.Feature.Integration.SiklusLanjutanIntegrasiTest" assertions="17" time="0.944498"/>
+      <testcase name="test_e2e_lomba_ditolak_admin_tersembunyi_di_katalog_tampil_alasan_dan_terkunci_dari_edit" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" line="250" class="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" classname="Tests.Feature.Integration.SiklusLanjutanIntegrasiTest" assertions="9" time="0.144324">
+        <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\Integration\SiklusLanjutanIntegrasiTest::test_e2e_lomba_ditolak_admin_tersembunyi_di_katalog_tampil_alasan_dan_terkunci_dari_edit&#13;
+Failed asserting that '&lt;!DOCTYPE html&gt;\n
+&lt;html lang="id"&gt;\n
+&lt;head&gt;\n
+    &lt;meta charset="UTF-8"&gt;\n
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;\n
+    &lt;title&gt;Katalog &amp;amp; Eksplorasi Lomba Mahasiswa - Polinema&lt;/title&gt;\n
+    &lt;link rel="icon" type="image/png" href="http://localhost:8000/images/logo-ruanglombajti.png"&gt;\n
+    &lt;!-- Google Fonts: Plus Jakarta Sans --&gt;\n
+    &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;\n
+    &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;\n
+    &lt;link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;\n
+    &lt;!-- Bootstrap Icons --&gt;\n
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"&gt;\n
+    &lt;!-- Chart.js --&gt;\n
+    &lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;\n
+            &lt;script type="module" src="http://[::1]:5173/@vite/client"&gt;&lt;/script&gt;&lt;link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" /&gt;&lt;script type="module" src="http://[::1]:5173/resources/js/app.js"&gt;&lt;/script&gt;    \n
+    &lt;style&gt;\n
+        :root {\n
+            --primary: #1E40AF;\n
+            --primary-dark: #0F2744;\n
+            --primary-light: #3B82F6;\n
+            --primary-soft: #EFF6FF;\n
+            --secondary: #0D9488;\n
+            --accent: #F59E0B;\n
+            --accent-soft: #FEF3C7;\n
+            --success: #10B981;\n
+            --success-soft: #D1FAE5;\n
+            --danger: #EF4444;\n
+            --danger-soft: #FEE2E2;\n
+            --bg-body: #F8FAFC;\n
+            --surface: #FFFFFF;\n
+            --border: #E2E8F0;\n
+            --text-main: #0F172A;\n
+            --text-muted: #64748B;\n
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);\n
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);\n
+            --shadow-lg: 0 10px 25px -5px rgba(15, 39, 68, 0.1), 0 8px 10px -6px rgba(15, 39, 68, 0.05);\n
+            --radius-sm: 8px;\n
+            --radius-md: 12px;\n
+            --radius-lg: 18px;\n
+            --radius-full: 9999px;\n
+        }\n
+\n
+        @layer base {\n
+            * {\n
+                box-sizing: border-box;\n
+                margin: 0;\n
+                padding: 0;\n
+            }\n
+\n
+            body {\n
+                font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;\n
+                background-color: var(--bg-body);\n
+                color: var(--text-main);\n
+                line-height: 1.6;\n
+                min-height: 100vh;\n
+                display: flex;\n
+                flex-direction: column;\n
+            }\n
+\n
+            a {\n
+                text-decoration: none;\n
+                color: inherit;\n
+            }\n
+        }\n
+\n
+        /* Container */\n
+        .container {\n
+            width: 100%;\n
+            max-width: 1280px;\n
+            margin: 0 auto;\n
+            padding: 0 20px;\n
+        }\n
+\n
+        /* Top Bar */\n
+        .topbar {\n
+            background: linear-gradient(90deg, #0F2744 0%, #1E3A8A 100%);\n
+            color: rgba(255, 255, 255, 0.85);\n
+            font-size: 0.815rem;\n
+            padding: 7px 0;\n
+            border-bottom: 1px solid rgba(255,255,255,0.1);\n
+            position: relative;\n
+            z-index: 60;\n
+        }\n
+        .topbar-content {\n
+            display: flex;\n
+            justify-content: space-between;\n
+            align-items: center;\n
+            flex-wrap: wrap;\n
+            gap: 8px;\n
+        }\n
+        .topbar-badge {\n
+            display: inline-flex;\n
+            align-items: center;\n
+            gap: 6px;\n
+            background: rgba(255,255,255,0.15);\n
+            padding: 2px 10px;\n
+            border-radius: 999px;\n
+            color: #fff;\n
+            font-weight: 500;\n
+        }\n
+        .topbar-user-dropdown {\n
+            position: relative;\n
+            display: inline-flex;\n
+            align-items: center;\n
+        }\n
+        .topbar-user-chip {\n
+            display: inline-flex;\n
+            align-items: center;\n
+            gap: 6px;\n
+            background: rgba(255, 255, 255, 0.08);\n
+            border: 1px solid rgba(255, 255, 255, 0.18);\n
+            border-radius: 999px;\n
+            padding: 3px 10px;\n
+            color: #fff;\n
+            font-family: inherit;\n
+            font-size: 0.815rem;\n
+            font-weight: 600;\n
+            cursor: pointer;\n
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;\n
+        }\n
+        .topbar-user-chip:hover,\n
+        .topbar-user-chip[aria-expanded="true"] {\n
+            background: rgba(255, 255, 255, 0.18);\n
+            border-color: rgba(255, 255, 255, 0.38);\n
+        }\n
+        .topbar-user-arrow {\n
+            font-size: 0.7rem;\n
+            opacity: 0.85;\n
+            transition: transform 0.2s ease;\n
+            margin-left: 2px;\n
+        }\n
+        .topbar-user-chip[aria-expanded="true"] .topbar-user-arrow {\n
+            transform: rotate(180deg);\n
+        }\n
+        .topbar-dropdown-menu {\n
+            display: none;\n
+            position: absolute;\n
+            top: calc(100% + 8px);\n
+            right: 0;\n
+            min-width: 195px;\n
+            background: var(--surface);\n
+            color: var(--text-main);\n
+            border: 1px solid var(--border);\n
+            border-radius: var(--radius-md);\n
+            box-shadow: var(--shadow-lg);\n
+            padding: 6px;\n
+            z-index: 100;\n
+        }\n
+        .topbar-dropdown-menu.open {\n
+            display: block;\n
+        }\n
+        .topbar-dropdown-item {\n
+            display: flex;\n
+            align-items: center;\n
+            gap: 9px;\n
+            padding: 8px 12px;\n
+            border-radius: var(--radius-sm);\n
+            font-size: 0.84rem;\n
+            font-weight: 600;\n
+            color: var(--text-main);\n
+            transition: background-color 0.15s ease, color 0.15s ease;\n
+        }\n
+        .topbar-dropdown-item i {\n
+            color: var(--primary);\n
+            font-size: 0.95rem;\n
+        }\n
+        .topbar-dropdown-item:hover {\n
+            background-color: var(--primary-soft);\n
+            color: var(--primary);\n
+        }\n
+\n
+        /* Main Navbar */\n
+        .navbar {\n
+            background: var(--surface);\n
+            border-bottom: 1px solid var(--border);\n
+            position: sticky;\n
+            top: 0;\n
+            z-index: 50;\n
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);\n
+        }\n
+        .nav-content {\n
+            display: flex;\n
+            align-items: center;\n
+            justify-content: space-between;\n
+            height: 72px;\n
+        }\n
+        .brand {\n
+            display: flex;\n
+            align-items: center;\n
+            gap: 12px;\n
+        }\n
+        .brand-logo {\n
+            width: 46px;\n
+            height: 46px;\n
+            border-radius: var(--radius-md);\n
+            background: transparent;\n
+            display: flex;\n
+            align-items: center;\n
+            justify-content: center;\n
+            flex-shrink: 0;\n
+        }\n
+        .brand-logo img {\n
+            width: 100%;\n
+            height: 100%;\n
+            object-fit: contain;\n
+        }\n
+        .brand-title {\n
+            font-size: 1.25rem;\n
+            font-weight: 800;\n
+            letter-spacing: -0.5px;\n
+            color: var(--primary-dark);\n
+            line-height: 1.1;\n
+        }\n
+        .brand-title span {\n
+            color: #2563EB;\n
+        }\n
+        .brand-subtitle {\n
+            font-size: 0.72rem;\n
+            color: var(--text-muted);\n
+            font-weight: 500;\n
+            letter-spacing: 0.2px;\n
+        }\n
+\n
+        .nav-links {\n
+            display: flex;\n
+            align-items: center;\n
+            gap: 6px;\n
+            list-style: none;\n
+        }\n
+        .nav-link {\n
+            padding: 9px 15px;\n
+            border-radius: var(--radius-sm);\n
+            font-weight: 600;\n
+            font-size: 0.9rem;\n
+            color: var(--text-muted);\n
+            display: flex;\n
+            align-items: center;\n
+            gap: 8px;\n
+            transition: all 0.2s ease;\n
+        }\n
+        .nav-link:hover {\n
+            color: var(--primary);\n
+            background-color: var(--primary-soft);\n
+        }\n
+        .nav-link.active {\n
+            color: var(--primary);\n
+            background-color: var(--primary-soft);\n
+            font-weight: 700;\n
+        }\n
+\n
+        .nav-actions {\n
+            display: flex;\n
+            align-items: center;\n
+            gap: 12px;\n
+        }\n
+\n
+        /* Buttons */\n
+        .btn {\n
+            display: inline-flex;\n
+            align-items: center;\n
+            justify-content: center;\n
+            gap: 8px;\n
+            padding: 9px 18px;\n
+            font-size: 0.88rem;\n
+            font-weight: 600;\n
+            border-radius: var(--radius-sm);\n
+            cursor: pointer;\n
+            transition: all 0.2s ease;\n
+            border: 1px solid transparent;\n
+            font-family: inherit;\n
+        }\n
+        .btn-primary {\n
+            background-color: var(--primary);\n
+            color: #fff;\n
+            box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);\n
+        }\n
+        .btn-primary:hover {\n
+            background-color: #1D4ED8;\n
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.35);\n
+            transform: translateY(-1px);\n
+        }\n
+        .btn-outline-primary {\n
+            border-color: #BFDBFE;\n
+            color: var(--primary);\n
+            background-color: #EFF6FF;\n
+        }\n
+        .btn-outline-primary:hover {\n
+            background-color: var(--primary);\n
+            color: #fff;\n
+            border-color: var(--primary);\n
+        }\n
+        .btn-secondary {\n
+            background-color: #F1F5F9;\n
+            color: var(--text-main);\n
+            border-color: var(--border);\n
+        }\n
+        .btn-secondary:hover {\n
+            background-color: #E2E8F0;\n
+        }\n
+        .btn-success {\n
+            background-color: var(--success);\n
+            color: #fff;\n
+        }\n
+        .btn-success:hover {\n
+            background-color: #059669;\n
+        }\n
+        .btn-danger {\n
+            background-color: var(--danger);\n
+            color: #fff;\n
+        }\n
+        .btn-danger:hover {\n
+            background-color: #DC2626;\n
+        }\n
+        .btn-sm {\n
+            padding: 6px 12px;\n
+            font-size: 0.8rem;\n
+            border-radius: 6px;\n
+        }\n
+\n
+        /* Badges */\n
+        .badge {\n
+            display: inline-flex;\n
+            align-items: center;\n
+            gap: 4px;\n
+            padding: 4px 10px;\n
+            border-radius: var(--radius-full);\n
+            font-size: 0.75rem;\n
+            font-weight: 700;\n
+            line-height: 1;\n
+        }\n
+        .badge-primary { background: #DBEAFE; color: #1E40AF; }\n
+        .badge-success { background: #D1FAE5; color: #065F46; }\n
+        .badge-warning { background: #FEF3C7; color: #92400E; }\n
+        .badge-danger { background: #FEE2E2; color: #991B1B; }\n
+        .badge-purple { background: #EDE9FE; color: #5B21B6; }\n
+        .badge-gray { background: #F1F5F9; color: #475569; }\n
+\n
+        /* Alerts */\n
+        .alert {\n
+            padding: 14px 18px;\n
+            border-radius: var(--radius-md);\n
+            margin-bottom: 20px;\n
+            display: flex;\n
+            align-items: center;\n
+            justify-content: space-between;\n
+            font-size: 0.9rem;\n
+            font-weight: 500;\n
+        }\n
+        .alert-success {\n
+            background-color: #ECFDF5;\n
+            color: #065F46;\n
+            border: 1px solid #A7F3D0;\n
+        }\n
+        .alert-danger {\n
+            background-color: #FEF2F2;\n
+            color: #991B1B;\n
+            border: 1px solid #FECACA;\n
+        }\n
+        .alert-close {\n
+            background: none;\n
+            border: none;\n
+            cursor: pointer;\n
+            color: inherit;\n
+            font-size: 1.1rem;\n
+        }\n
+\n
+        /* Cards */\n
+        .card {\n
+            background: var(--surface);\n
+            border-radius: var(--radius-md);\n
+            border: 1px solid var(--border);\n
+            box-shadow: var(--shadow-sm);\n
+            transition: all 0.25s ease;\n
+        }\n
+        .card-hover:hover {\n
+            transform: translateY(-3px);\n
+            box-shadow: var(--shadow-lg);\n
+            border-color: #CBD5E1;\n
+        }\n
+        .card-header {\n
+            padding: 18px 24px;\n
+            border-bottom: 1px solid var(--border);\n
+            display: flex;\n
+            align-items: center;\n
+            justify-content: space-between;\n
+        }\n
+        .card-title {\n
+            font-size: 1.1rem;\n
+            font-weight: 700;\n
+            color: var(--primary-dark);\n
+        }\n
+        .card-body {\n
+            padding: 24px;\n
+        }\n
+\n
+        /* Forms */\n
+        .form-group {\n
+            margin-bottom: 18px;\n
+        }\n
+        .form-label {\n
+            display: block;\n
+            margin-bottom: 6px;\n
+            font-weight: 600;\n
+            font-size: 0.875rem;\n
+            color: var(--text-main);\n
+        }\n
+        .form-control, .form-select {\n
+            width: 100%;\n
+            padding: 10px 14px;\n
+            font-size: 0.9rem;\n
+            border: 1px solid var(--border);\n
+            border-radius: var(--radius-sm);\n
+            background-color: #fff;\n
+            color: var(--text-main);\n
+            font-family: inherit;\n
+            transition: border-color 0.2s, box-shadow 0.2s;\n
+        }\n
+        .form-control:focus, .form-select:focus {\n
+            outline: none;\n
+            border-color: var(--primary-light);\n
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);\n
+        }\n
+        textarea.form-control {\n
+            resize: vertical;\n
+            min-height: 90px;\n
+        }\n
+\n
+        /* Hero Header / Dashboard Header Style (Consistent across Modules) */\n
+        .dashboard-header {\n
+            background: linear-gradient(135deg, #0F2744 0%, #1E3A8A 60%, #2563EB 100%);\n
+            border-radius: var(--radius-lg);\n
+            padding: 36px 36px;\n
+            color: #fff;\n
+            margin-bottom: 30px;\n
+            position: relative;\n
+            overflow: hidden;\n
+            box-shadow: 0 10px 30px -10px rgba(15, 39, 68, 0.4);\n
+        }\n
+        .dashboard-header::after {\n
+            content: "";\n
+            position: absolute;\n
+            right: -40px;\n
+            top: -60px;\n
+            width: 320px;\n
+            height: 320px;\n
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);\n
+            border-radius: 50%;\n
+            pointer-events: none;\n
+        }\n
+        .dashboard-header-badge {\n
+            display: inline-flex;\n
+            align-items: center;\n
+            gap: 6px;\n
+            background: rgba(255, 255, 255, 0.15);\n
+            backdrop-filter: blur(8px);\n
+            padding: 6px 14px;\n
+            border-radius: var(--radius-full);\n
+            font-size: 0.8rem;\n
+            font-weight: 600;\n
+            margin-bottom: 14px;\n
+            border: 1px solid rgba(255,255,255,0.2);\n
+        }\n
+        .dashboard-header-user {\n
+            background: rgba(255, 255, 255, 0.15);\n
+            backdrop-filter: blur(8px);\n
+            padding: 14px 20px;\n
+            border-radius: var(--radius-md);\n
+            border: 1px solid rgba(255, 255, 255, 0.25);\n
+            text-align: right;\n
+        }\n
+        @media (max-width: 992px) {\n
+            .dashboard-header {\n
+                padding: 24px 20px;\n
+            }\n
+            .dashboard-header-user {\n
+                text-align: left;\n
+                width: 100%;\n
+            }\n
+        }\n
+\n
+        /* Main Content */\n
+        main {\n
+            flex: 1;\n
+            padding: 30px 0 60px;\n
+        }\n
+\n
+        /* Mobile Toggle Button */\n
+        .mobile-toggle-btn {\n
+            display: none;\n
+            background: transparent;\n
+            border: 1px solid var(--border);\n
+            border-radius: var(--radius-sm);\n
+            padding: 6px 10px;\n
+            font-size: 1.25rem;\n
+            color: var(--text-main);\n
+            cursor: pointer;\n
+            transition: all 0.2s ease;\n
+            line-height: 1;\n
+        }\n
+        .mobile-toggle-btn:hover {\n
+            background-color: var(--primary-soft);\n
+            color: var(--primary);\n
+            border-color: #BFDBFE;\n
+        }\n
+\n
+        /* Responsive */\n
+        @media (max-width: 992px) {\n
+            .mobile-toggle-btn {\n
+                display: inline-flex;\n
+                align-items: center;\n
+                justify-content: center;\n
+            }\n
+            .nav-links {\n
+                display: none;\n
+                position: absolute;\n
+                top: 72px;\n
+                left: 0;\n
+                right: 0;\n
+                background: var(--surface);\n
+                border-bottom: 1px solid var(--border);\n
+                box-shadow: 0 12px 28px rgba(15, 39, 68, 0.1);\n
+                flex-direction: column;\n
+                align-items: stretch;\n
+                padding: 16px 20px 20px;\n
+                gap: 8px;\n
+                z-index: 100;\n
+            }\n
+            .nav-links.mobile-open {\n
+                display: flex;\n
+                animation: navSlideDown 0.2s ease-out;\n
+            }\n
+            @keyframes navSlideDown {\n
+                from {\n
+                    opacity: 0;\n
+                    transform: translateY(-8px);\n
+                }\n
+                to {\n
+                    opacity: 1;\n
+                    transform: translateY(0);\n
+                }\n
+            }\n
+            .nav-link {\n
+                padding: 11px 16px;\n
+                border-radius: var(--radius-sm);\n
+                font-size: 0.92rem;\n
+                background-color: #F8FAFC;\n
+                border: 1px solid #F1F5F9;\n
+            }\n
+            .nav-link.active {\n
+                background-color: var(--primary-soft);\n
+                border-color: #BFDBFE;\n
+            }\n
+        }\n
+\n
+        @media (max-width: 640px) {\n
+            .brand-subtitle {\n
+                display: none;\n
+            }\n
+            .brand-title {\n
+                font-size: 1.15rem;\n
+            }\n
+            .brand-logo {\n
+                width: 38px;\n
+                height: 38px;\n
+            }\n
+            .topbar-content {\n
+                gap: 6px;\n
+            }\n
+            .topbar-univ-long {\n
+                display: none;\n
+            }\n
+            .topbar {\n
+                font-size: 0.75rem;\n
+                padding: 5px 0;\n
+            }\n
+            .topbar-badge {\n
+                font-size: 0.7rem;\n
+                padding: 2px 7px;\n
+            }\n
+        }\n
+\n
+        @media (max-width: 480px) {\n
+            .container {\n
+                padding: 0 14px;\n
+            }\n
+            .nav-actions {\n
+                gap: 8px;\n
+            }\n
+            .nav-actions .btn {\n
+                padding: 6px 10px;\n
+                font-size: 0.78rem;\n
+            }\n
+        }\n
+    &lt;/style&gt;\n
+    &lt;style&gt;\n
+\n
+    /* Filter Card &amp; Controls */\n
+    .filter-panel {\n
+        background: var(--surface);\n
+        border: 1px solid var(--border);\n
+        border-radius: var(--radius-md);\n
+        padding: 22px 24px;\n
+        margin-bottom: 24px;\n
+        box-shadow: var(--shadow-sm);\n
+    }\n
+    .search-input-group {\n
+        position: relative;\n
+        display: flex;\n
+        align-items: center;\n
+        margin-bottom: 18px;\n
+    }\n
+    .search-input-group i {\n
+        position: absolute;\n
+        left: 16px;\n
+        color: var(--text-muted);\n
+        font-size: 1.15rem;\n
+    }\n
+    .search-input {\n
+        width: 100%;\n
+        padding: 13px 18px 13px 46px;\n
+        border: 1px solid var(--border);\n
+        border-radius: var(--radius-md);\n
+        font-family: inherit;\n
+        font-size: 0.95rem;\n
+        color: var(--text-main);\n
+        background: #F8FAFC;\n
+        transition: all 0.2s;\n
+    }\n
+    .search-input:focus {\n
+        outline: none;\n
+        border-color: #3B82F6;\n
+        background: #fff;\n
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);\n
+    }\n
+    .filter-grid {\n
+        display: grid;\n
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));\n
+        gap: 14px;\n
+    }\n
+    .filter-field label {\n
+        display: block;\n
+        font-size: 0.78rem;\n
+        font-weight: 700;\n
+        text-transform: uppercase;\n
+        letter-spacing: 0.5px;\n
+        color: var(--text-muted);\n
+        margin-bottom: 6px;\n
+    }\n
+    .filter-select {\n
+        width: 100%;\n
+        padding: 9px 12px;\n
+        border: 1px solid var(--border);\n
+        border-radius: var(--radius-sm);\n
+        font-family: inherit;\n
+        font-size: 0.88rem;\n
+        color: var(--text-main);\n
+        background-color: #fff;\n
+        transition: border-color 0.2s;\n
+    }\n
+    .filter-select:focus {\n
+        outline: none;\n
+        border-color: var(--primary);\n
+    }\n
+\n
+    /* Result Meta &amp; Chips */\n
+    .result-bar {\n
+        display: flex;\n
+        justify-content: space-between;\n
+        align-items: center;\n
+        flex-wrap: wrap;\n
+        gap: 12px;\n
+        margin-bottom: 20px;\n
+        font-size: 0.88rem;\n
+        color: var(--text-muted);\n
+    }\n
+    .filter-chips {\n
+        display: flex;\n
+        align-items: center;\n
+        flex-wrap: wrap;\n
+        gap: 8px;\n
+    }\n
+    .chip {\n
+        display: inline-flex;\n
+        align-items: center;\n
+        gap: 6px;\n
+        background: var(--primary-soft);\n
+        color: var(--primary);\n
+        padding: 3px 10px;\n
+        border-radius: var(--radius-full);\n
+        font-size: 0.78rem;\n
+        font-weight: 600;\n
+    }\n
+    .chip a {\n
+        color: var(--primary);\n
+        opacity: 0.7;\n
+    }\n
+    .chip a:hover {\n
+        opacity: 1;\n
+    }\n
+\n
+    /* Lomba Grid &amp; Cards */\n
+    .catalog-grid {\n
+        display: grid;\n
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));\n
+        gap: 22px;\n
+        margin-bottom: 35px;\n
+    }\n
+    .lomba-box {\n
+        background: var(--surface);\n
+        border: 1px solid var(--border);\n
+        border-radius: var(--radius-md);\n
+        box-shadow: var(--shadow-sm);\n
+        display: flex;\n
+        flex-direction: column;\n
+        justify-content: space-between;\n
+        padding: 22px;\n
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;\n
+        position: relative;\n
+    }\n
+    .lomba-box:hover {\n
+        transform: translateY(-3px);\n
+        box-shadow: var(--shadow-md);\n
+        border-color: #BFDBFE;\n
+    }\n
+    .lomba-box-header {\n
+        display: flex;\n
+        justify-content: space-between;\n
+        align-items: flex-start;\n
+        gap: 8px;\n
+        margin-bottom: 12px;\n
+    }\n
+    .lomba-title {\n
+        font-size: 1.1rem;\n
+        font-weight: 700;\n
+        color: var(--primary-dark);\n
+        line-height: 1.4;\n
+        margin-bottom: 6px;\n
+    }\n
+    .lomba-title a {\n
+        color: inherit;\n
+        text-decoration: none;\n
+    }\n
+    .lomba-title a:hover {\n
+        color: var(--primary);\n
+    }\n
+    .lomba-organizer {\n
+        font-size: 0.82rem;\n
+        color: var(--text-muted);\n
+        display: flex;\n
+        align-items: center;\n
+        gap: 6px;\n
+        margin-bottom: 12px;\n
+    }\n
+    .lomba-desc {\n
+        font-size: 0.85rem;\n
+        color: #334155;\n
+        line-height: 1.55;\n
+        margin-bottom: 18px;\n
+        display: -webkit-box;\n
+        -webkit-line-clamp: 3;\n
+        -webkit-box-orient: vertical;\n
+        overflow: hidden;\n
+    }\n
+    .lomba-meta-row {\n
+        background: #F8FAFC;\n
+        border: 1px solid #EEF2F6;\n
+        border-radius: var(--radius-sm);\n
+        padding: 10px 14px;\n
+        margin-bottom: 16px;\n
+        display: flex;\n
+        justify-content: space-between;\n
+        align-items: center;\n
+        font-size: 0.8rem;\n
+    }\n
+    .lomba-meta-item {\n
+        display: flex;\n
+        flex-direction: column;\n
+        gap: 2px;\n
+    }\n
+    .lomba-meta-label {\n
+        font-size: 0.7rem;\n
+        font-weight: 600;\n
+        color: var(--text-muted);\n
+        text-transform: uppercase;\n
+        letter-spacing: 0.3px;\n
+    }\n
+    .lomba-meta-val {\n
+        font-weight: 700;\n
+        color: var(--text-main);\n
+    }\n
+\n
+    /* Custom Clean Pagination */\n
+    .custom-pagination {\n
+        display: flex;\n
+        justify-content: center;\n
+        align-items: center;\n
+        gap: 6px;\n
+        margin-top: 25px;\n
+        list-style: none;\n
+    }\n
+    .custom-pagination li a,\n
+    .custom-pagination li span {\n
+        display: inline-flex;\n
+        align-items: center;\n
+        justify-content: center;\n
+        min-width: 38px;\n
+        height: 38px;\n
+        padding: 0 12px;\n
+        border-radius: var(--radius-sm);\n
+        font-size: 0.85rem;\n
+        font-weight: 600;\n
+        border: 1px solid var(--border);\n
+        background: #fff;\n
+        color: var(--text-main);\n
+        text-decoration: none;\n
+        transition: all 0.15s;\n
+    }\n
+    .custom-pagination li.active span {\n
+        background: var(--primary);\n
+        color: #fff;\n
+        border-color: var(--primary);\n
+    }\n
+    .custom-pagination li.disabled span {\n
+        color: #CBD5E1;\n
+        cursor: not-allowed;\n
+    }\n
+    .custom-pagination li a:hover {\n
+        background: var(--primary-soft);\n
+        color: var(--primary);\n
+        border-color: #BFDBFE;\n
+    }\n
+\n
+    /* Notice Pill for Pending Schema */\n
+    .schema-notice {\n
+        font-size: 0.7rem;\n
+        color: #92400E;\n
+        background: #FEF3C7;\n
+        padding: 2px 6px;\n
+        border-radius: 4px;\n
+        display: inline-flex;\n
+        align-items: center;\n
+        gap: 4px;\n
+    }\n
+\n
+    /* Empty State */\n
+    .empty-state-wrap {\n
+        background: #fff;\n
+        border: 1px dashed #CBD5E1;\n
+        border-radius: var(--radius-md);\n
+        padding: 50px 24px;\n
+        text-align: center;\n
+        margin: 20px 0;\n
+    }\n
+    .empty-icon {\n
+        width: 64px;\n
+        height: 64px;\n
+        border-radius: 50%;\n
+        background: var(--primary-soft);\n
+        color: var(--primary);\n
+        font-size: 2rem;\n
+        display: inline-flex;\n
+        align-items: center;\n
+        justify-content: center;\n
+        margin-bottom: 16px;\n
+    }\n
+\n
+    /* Tab Navigasi Katalog &amp; Pengajuan Saya */\n
+    .lomba-tabs-bar {\n
+        display: flex;\n
+        justify-content: space-between;\n
+        align-items: center;\n
+        border-bottom: 2px solid var(--border);\n
+        margin-bottom: 24px;\n
+        gap: 16px;\n
+        flex-wrap: wrap;\n
+    }\n
+    .lomba-tabs {\n
+        display: flex;\n
+        gap: 8px;\n
+        overflow: visible;\n
+        margin-bottom: -2px;\n
+    }\n
+    .lomba-tabs::-webkit-scrollbar {\n
+        display: none !important;\n
+        width: 0 !important;\n
+        height: 0 !important;\n
+    }\n
+    .lomba-tab-btn {\n
+        padding: 11px 18px;\n
+        background: transparent;\n
+        border: none;\n
+        border-bottom: 3px solid transparent;\n
+        margin-bottom: -2px;\n
+        font-family: inherit;\n
+        font-size: 0.9rem;\n
+        font-weight: 700;\n
+        color: var(--text-muted);\n
+        cursor: pointer;\n
+        display: inline-flex;\n
+        align-items: center;\n
+        gap: 8px;\n
+        transition: all 0.2s ease;\n
+        white-space: nowrap;\n
+        text-decoration: none;\n
+    }\n
+    .lomba-tab-btn:hover {\n
+        color: var(--primary);\n
+    }\n
+    .lomba-tab-btn.active {\n
+        color: var(--primary);\n
+        border-bottom-color: var(--primary);\n
+        background: rgba(30, 64, 175, 0.04);\n
+        border-top-left-radius: 8px;\n
+        border-top-right-radius: 8px;\n
+    }\n
+    .lomba-tabs-action {\n
+        display: flex;\n
+        align-items: center;\n
+        margin-bottom: 6px;\n
+    }\n
+    .btn-ajukan-lomba {\n
+        display: inline-flex;\n
+        align-items: center;\n
+        gap: 6px;\n
+        font-weight: 700;\n
+        font-size: 0.815rem;\n
+        padding: 6px 14px;\n
+        border-radius: var(--radius-sm);\n
+        white-space: nowrap;\n
+        box-shadow: 0 1px 3px rgba(30, 64, 175, 0.18);\n
+        transition: all 0.15s ease;\n
+    }\n
+    .btn-ajukan-lomba:hover {\n
+        transform: translateY(-1px);\n
+        box-shadow: 0 3px 8px rgba(30, 64, 175, 0.28);\n
+    }\n
+\n
+    /* Modal Form (Seragam dengan Modal Logbook Bimbingan) */\n
+    .modal-backdrop-custom {\n
+        display: none;\n
+        position: fixed;\n
+        top: 0;\n
+        left: 0;\n
+        width: 100%;\n
+        height: 100%;\n
+        background: rgba(15, 23, 42, 0.6);\n
+        backdrop-filter: blur(4px);\n
+        z-index: 999;\n
+        align-items: center;\n
+        justify-content: center;\n
+        padding: 20px;\n
+    }\n
+    .modal-box {\n
+        background: #fff;\n
+        border-radius: var(--radius-lg);\n
+        max-width: 660px;\n
+        width: 100%;\n
+        max-height: 92vh;\n
+        display: flex;\n
+        flex-direction: column;\n
+        box-shadow: var(--shadow-lg);\n
+        overflow: hidden;\n
+        animation: modalSlide 0.25s ease-out;\n
+    }\n
+    @keyframes modalSlide {\n
+        from { transform: translateY(20px); opacity: 0; }\n
+        to { transform: translateY(0); opacity: 1; }\n
+    }\n
+    .modal-header-custom {\n
+        padding: 18px 24px;\n
+        background: #F8FAFC;\n
+        border-bottom: 1px solid var(--border);\n
+        display: flex;\n
+        justify-content: space-between;\n
+        align-items: center;\n
+    }\n
+    .modal-body-custom {\n
+        padding: 24px;\n
+        overflow-y: auto;\n
+        flex: 1;\n
+    }\n
+    .modal-footer-custom {\n
+        padding: 16px 24px;\n
+        background: #F8FAFC;\n
+        border-top: 1px solid var(--border);\n
+        display: flex;\n
+        justify-content: flex-end;\n
+        gap: 10px;\n
+    }\n
+    .modal-form-grid-2 {\n
+        display: grid;\n
+        grid-template-columns: 1fr 1fr;\n
+        gap: 14px;\n
+    }\n
+    @media (max-width: 640px) {\n
+        .catalog-grid {\n
+            grid-template-columns: 1fr;\n
+        }\n
+        .filter-panel {\n
+            padding: 16px;\n
+        }\n
+        .result-bar {\n
+            flex-direction: column;\n
+            align-items: flex-start;\n
+            gap: 12px;\n
+        }\n
+        .modal-backdrop-custom {\n
+            padding: 12px;\n
+        }\n
+        .modal-header-custom,\n
+        .modal-body-custom,\n
+        .modal-footer-custom {\n
+            padding: 16px;\n
+        }\n
+        .modal-form-grid-2 {\n
+            grid-template-columns: 1fr;\n
+            gap: 0;\n
+        }\n
+        .lomba-poster-card {\n
+            height: 175px;\n
+        }\n
+        .lomba-tabs-bar {\n
+            gap: 12px;\n
+        }\n
+        .lomba-tabs {\n
+            width: 100%;\n
+            overflow-x: auto;\n
+            overflow-y: hidden;\n
+            scrollbar-width: none;\n
+            -ms-overflow-style: none;\n
+        }\n
+        .lomba-tabs::-webkit-scrollbar {\n
+            display: none !important;\n
+            width: 0 !important;\n
+            height: 0 !important;\n
+        }\n
+        .lomba-tabs-action {\n
+            width: 100%;\n
+            margin-bottom: 12px;\n
+        }\n
+        .btn-ajukan-lomba {\n
+            width: 100%;\n
+            justify-content: center;\n
+        }\n
+    }\n
+\n
+    /* Dual-Layer Poster Container (Blurred Background + Object Contain) */\n
+    .lomba-poster-card {\n
+        position: relative;\n
+        display: block;\n
+        width: 100%;\n
+        height: 190px;\n
+        margin-bottom: 14px;\n
+        border-radius: var(--radius-sm);\n
+        overflow: hidden;\n
+        background: #0B132B;\n
+        text-decoration: none;\n
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);\n
+        isolation: isolate;\n
+    }\n
+    .lomba-poster-media {\n
+        position: relative;\n
+        width: 100%;\n
+        height: 100%;\n
+        display: flex;\n
+        align-items: center;\n
+        justify-content: center;\n
+        overflow: hidden;\n
+    }\n
+    /* Layer 1: Blurred Backdrop (fills container, 12px blur, darkened) */\n
+    .lomba-poster-bg {\n
+        position: absolute;\n
+        top: -16px;\n
+        left: -16px;\n
+        width: calc(100% + 32px);\n
+        height: calc(100% + 32px);\n
+        object-fit: cover;\n
+        object-position: center;\n
+        filter: blur(12px) brightness(0.6) saturate(1.25);\n
+        transform: scale(1.1);\n
+        pointer-events: none;\n
+        user-select: none;\n
+        z-index: 1;\n
+    }\n
+    /* Dark gradient overlay for visual depth and contrast */\n
+    .lomba-poster-overlay {\n
+        position: absolute;\n
+        inset: 0;\n
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.5) 100%);\n
+        pointer-events: none;\n
+        z-index: 2;\n
+    }\n
+    /* Layer 2: Foreground Poster (object-contain, centered, uncropped) */\n
+    .lomba-poster-fg {\n
+        position: relative;\n
+        max-width: 100%;\n
+        max-height: 100%;\n
+        width: auto;\n
+        height: auto;\n
+        object-fit: contain;\n
+        object-position: center;\n
+        z-index: 3;\n
+        display: block;\n
+        margin: auto;\n
+        filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.45));\n
+        transition: transform 0.25s ease;\n
+    }\n
+    .lomba-box:hover .lomba-poster-fg {\n
+        transform: scale(1.02);\n
+    }\n
+    /* Floating Status Badge at Top-Right Corner of Poster */\n
+    .lomba-poster-status {\n
+        position: absolute;\n
+        top: 10px;\n
+        right: 10px;\n
+        z-index: 4;\n
+        pointer-events: none;\n
+    }\n
+    .lomba-poster-status .badge {\n
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n
+        font-weight: 700;\n
+        letter-spacing: 0.2px;\n
+        padding: 4px 10px;\n
+        font-size: 0.72rem;\n
+        backdrop-filter: blur(4px);\n
+    }\n
+    /* Fallback Placeholder when image is missing or fails to load */\n
+    .lomba-poster-fallback {\n
+        width: 100%;\n
+        height: 100%;\n
+        display: flex;\n
+        flex-direction: column;\n
+        align-items: center;\n
+        justify-content: center;\n
+        background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);\n
+        color: var(--text-muted);\n
+        border: 1px dashed var(--border);\n
+        border-radius: var(--radius-sm);\n
+    }\n
+    .lomba-poster-fallback i {\n
+        font-size: 2.2rem;\n
+        color: #94A3B8;\n
+        margin-bottom: 4px;\n
+    }\n
+    .lomba-poster-fallback span {\n
+        font-size: 0.75rem;\n
+        font-weight: 600;\n
+        color: var(--text-muted);\n
+    }\n
+&lt;/style&gt;\n
+&lt;/head&gt;\n
+&lt;body&gt;\n
+\n
+    &lt;!-- Topbar info --&gt;\n
+    &lt;div class="topbar"&gt;\n
+        &lt;div class="container topbar-content"&gt;\n
+            &lt;div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;"&gt;\n
+                &lt;span&gt;&lt;i class="bi bi-mortarboard-fill"&gt;&lt;/i&gt; &lt;span class="topbar-univ-long"&gt;Jurusan Teknologi Informasi - &lt;/span&gt;Polinema&lt;/span&gt;\n
+                &lt;span class="topbar-badge"&gt;&lt;i class="bi bi-shield-check"&gt;&lt;/i&gt; RuangLombaJTI v1.0&lt;/span&gt;\n
+            &lt;/div&gt;\n
+            &lt;div style="display: flex; align-items: center; gap: 15px;"&gt;\n
+                                    &lt;span style="opacity: 0.85;"&gt;&lt;i class="bi bi-person"&gt;&lt;/i&gt; Tamu / Pengunjung&lt;/span&gt;\n
+                            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+\n
+    &lt;!-- Main Navigation Bar --&gt;\n
+    &lt;nav class="navbar"&gt;\n
+        &lt;div class="container nav-content"&gt;\n
+            &lt;a href="http://localhost:8000" class="brand"&gt;\n
+                &lt;div class="brand-logo"&gt;\n
+                    &lt;img src="http://localhost:8000/images/logo-ruanglombajti.png" alt="Logo RuangLombaJTI"&gt;\n
+                &lt;/div&gt;\n
+                &lt;div&gt;\n
+                    &lt;div class="brand-title"&gt;RuangLomba&lt;span&gt;JTI&lt;/span&gt;&lt;/div&gt;\n
+                    &lt;div class="brand-subtitle"&gt;Pengelolaan Lomba, Tim &amp; Bimbingan Mahasiswa&lt;/div&gt;\n
+                &lt;/div&gt;\n
+            &lt;/a&gt;\n
+\n
+            &lt;ul class="nav-links"&gt;\n
+                &lt;li&gt;\n
+                    &lt;a href="http://localhost:8000" class="nav-link "&gt;\n
+                        &lt;i class="bi bi-graph-up-arrow"&gt;&lt;/i&gt; Dashboard Analitik\n
+                    &lt;/a&gt;\n
+                &lt;/li&gt;\n
+                            &lt;/ul&gt;\n
+\n
+            &lt;div class="nav-actions"&gt;\n
+                                    &lt;a href="http://localhost:8000/login" class="btn btn-outline-primary btn-sm"&gt;\n
+                        &lt;i class="bi bi-box-arrow-in-right"&gt;&lt;/i&gt; Masuk\n
+                    &lt;/a&gt;\n
+                    &lt;a href="http://localhost:8000/register" class="btn btn-primary btn-sm"&gt;\n
+                        &lt;i class="bi bi-person-plus-fill"&gt;&lt;/i&gt; Daftar\n
+                    &lt;/a&gt;\n
+                \n
+                &lt;button type="button" class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Menu Navigasi" title="Menu Navigasi"&gt;\n
+                    &lt;i class="bi bi-list"&gt;&lt;/i&gt;\n
+                &lt;/button&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/nav&gt;\n
+\n
+    &lt;!-- Main Body Container --&gt;\n
+    &lt;main&gt;\n
+        &lt;div class="container"&gt;\n
+            \n
+                                                &lt;div class="alert alert-success"&gt;\n
+                        &lt;div style="display: flex; align-items: center; gap: 10px;"&gt;\n
+                            &lt;i class="bi bi-check-circle-fill" style="font-size: 1.2rem;"&gt;&lt;/i&gt;\n
+                            &lt;span&gt;Pengajuan lomba &amp;quot;Lomba Kredibilitas Diragukan 2026&amp;quot; berhasil ditolak.&lt;/span&gt;\n
+                        &lt;/div&gt;\n
+                        &lt;button class="alert-close" onclick="this.parentElement.remove()"&gt;&amp;times;&lt;/button&gt;\n
+                    &lt;/div&gt;\n
+                \n
+                \n
+                            \n
+                \n
+    &lt;!-- Hero Header Modul Lomba (Konsisten dengan Dashboard Analitik) --&gt;\n
+    &lt;div class="dashboard-header"&gt;\n
+        &lt;div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px;"&gt;\n
+            &lt;div&gt;\n
+                &lt;div class="dashboard-header-badge"&gt;\n
+                    &lt;i class="bi bi-award-fill"&gt;&lt;/i&gt; Sistem Informasi Manajemen Prestasi JTI\n
+                &lt;/div&gt;\n
+                &lt;h1 style="font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px;"&gt;\n
+                    Direktori dan Informasi Lomba\n
+                &lt;/h1&gt;\n
+                &lt;p style="font-size: 0.95rem; opacity: 0.9; max-width: 650px; line-height: 1.6; margin-bottom: 14px;"&gt;\n
+                    Jelajahi berbagai kompetisi mahasiswa berdasarkan tingkat, kategori, dan informasi penyelenggaraan lomba.\n
+                &lt;/p&gt;\n
+                &lt;div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;"&gt;\n
+                    &lt;span class="badge" style="background: rgba(255,255,255,0.2); color: #fff; padding: 6px 14px; font-size: 0.82rem;"&gt;\n
+                        &lt;i class="bi bi-shield-check" style="color: #93C5FD;"&gt;&lt;/i&gt; Terverifikasi Jurusan TI\n
+                    &lt;/span&gt;\n
+                &lt;/div&gt;\n
+            &lt;/div&gt;\n
+                    &lt;/div&gt;\n
+    &lt;/div&gt;\n
+\n
+    \n
+    &lt;div id="panelKatalogLomba" style=""&gt;\n
+\n
+    &lt;!-- Filter &amp; Search Panel --&gt;\n
+    &lt;div class="filter-panel"&gt;\n
+        &lt;form action="http://localhost:8000/lomba" method="GET" id="filterForm"&gt;\n
+            &lt;!-- Search Box Utama --&gt;\n
+            &lt;div class="search-input-group"&gt;\n
+                &lt;i class="bi bi-search"&gt;&lt;/i&gt;\n
+                &lt;input type="text"\n
+                       name="q"\n
+                       value=""\n
+                       placeholder="Cari nama kompetisi, bidang/topik, atau penyelenggara..."\n
+                       class="search-input"\n
+                       autocomplete="off"&gt;\n
+                            &lt;/div&gt;\n
+\n
+            &lt;!-- Filter Grid --&gt;\n
+            &lt;div class="filter-grid"&gt;\n
+                &lt;!-- 1. Tingkat Lomba --&gt;\n
+                &lt;div class="filter-field"&gt;\n
+                    &lt;label for="filter-tingkat"&gt;&lt;i class="bi bi-trophy"&gt;&lt;/i&gt; Tingkat Lomba&lt;/label&gt;\n
+                    &lt;select name="tingkat" id="filter-tingkat" class="filter-select" onchange="this.form.submit()"&gt;\n
+                        &lt;option value="semua" selected&gt;Semua Tingkat&lt;/option&gt;\n
+                        &lt;option value="internasional" &gt;Internasional&lt;/option&gt;\n
+                        &lt;option value="nasional" &gt;Nasional&lt;/option&gt;\n
+                        &lt;option value="kampus" &gt;Kampus&lt;/option&gt;\n
+                                            &lt;/select&gt;\n
+                &lt;/div&gt;\n
+\n
+                &lt;!-- 2. Biaya --&gt;\n
+                &lt;div class="filter-field"&gt;\n
+                    &lt;label for="filter-biaya"&gt;&lt;i class="bi bi-cash-stack"&gt;&lt;/i&gt; Biaya Pendaftaran&lt;/label&gt;\n
+                    &lt;select name="biaya" id="filter-biaya" class="filter-select" onchange="this.form.submit()"&gt;\n
+                        &lt;option value="semua" selected&gt;Semua Biaya&lt;/option&gt;\n
+                        &lt;option value="gratis" &gt;Gratis (Tanpa Biaya)&lt;/option&gt;\n
+                        &lt;option value="berbayar" &gt;Berbayar&lt;/option&gt;\n
+                    &lt;/select&gt;\n
+                &lt;/div&gt;\n
+\n
+                &lt;!-- 3. Tipe Lomba (Individu / Kelompok) --&gt;\n
+                &lt;div class="filter-field"&gt;\n
+                    &lt;label for="filter-tipe"&gt;\n
+                        &lt;i class="bi bi-person-lines-fill"&gt;&lt;/i&gt; Tipe Peserta\n
+                    &lt;/label&gt;\n
+                    &lt;select name="tipe" id="filter-tipe" class="filter-select" onchange="this.form.submit()"&gt;\n
+                        &lt;option value="semua" selected&gt;Semua Tipe&lt;/option&gt;\n
+                        &lt;option value="individu" &gt;Individu&lt;/option&gt;\n
+                        &lt;option value="kelompok" &gt;Kelompok&lt;/option&gt;\n
+                    &lt;/select&gt;\n
+                &lt;/div&gt;\n
+\n
+                &lt;!-- 4. Mode Pelaksanaan (Online / Offline / Hybrid) --&gt;\n
+                &lt;div class="filter-field"&gt;\n
+                    &lt;label for="filter-mode"&gt;\n
+                        &lt;i class="bi bi-broadcast-pin"&gt;&lt;/i&gt; Mode Pelaksanaan\n
+                    &lt;/label&gt;\n
+                    &lt;select name="mode" id="filter-mode" class="filter-select" onchange="this.form.submit()"&gt;\n
+                        &lt;option value="semua" selected&gt;Semua Mode&lt;/option&gt;\n
+                        &lt;option value="online" &gt;Online (Daring)&lt;/option&gt;\n
+                        &lt;option value="offline" &gt;Offline (Luring)&lt;/option&gt;\n
+                        &lt;option value="hybrid" &gt;Hybrid&lt;/option&gt;\n
+                    &lt;/select&gt;\n
+                &lt;/div&gt;\n
+\n
+                &lt;!-- 5. Kategori Bidang --&gt;\n
+                &lt;div class="filter-field"&gt;\n
+                    &lt;label for="filter-kategori"&gt;&lt;i class="bi bi-tags"&gt;&lt;/i&gt; Kategori Minat&lt;/label&gt;\n
+                    &lt;select name="kategori" id="filter-kategori" class="filter-select" onchange="this.form.submit()"&gt;\n
+                        &lt;option value="" selected&gt;Semua Kategori&lt;/option&gt;\n
+                                                    &lt;option value="Software Development" &gt;Software Development&lt;/option&gt;\n
+                                                    &lt;option value="Web Development" &gt;Web Development&lt;/option&gt;\n
+                                                    &lt;option value="Mobile Application" &gt;Mobile Application&lt;/option&gt;\n
+                                                    &lt;option value="UI/UX Design" &gt;UI/UX Design&lt;/option&gt;\n
+                                                    &lt;option value="Data Science &amp;amp; AI" &gt;Data Science &amp;amp; AI&lt;/option&gt;\n
+                                                    &lt;option value="Cyber Security" &gt;Cyber Security&lt;/option&gt;\n
+                                                    &lt;option value="Competitive Programming" &gt;Competitive Programming&lt;/option&gt;\n
+                                                    &lt;option value="Karya Tulis Ilmiah" &gt;Karya Tulis Ilmiah&lt;/option&gt;\n
+                                                    &lt;option value="Bisnis TIK / Startup" &gt;Bisnis TIK / Startup&lt;/option&gt;\n
+                                                    &lt;option value="Game Development" &gt;Game Development&lt;/option&gt;\n
+                                            &lt;/select&gt;\n
+                &lt;/div&gt;\n
+\n
+                &lt;!-- 6. Status Tenggat Waktu --&gt;\n
+                &lt;div class="filter-field"&gt;\n
+                    &lt;label for="filter-tenggat"&gt;&lt;i class="bi bi-calendar-event"&gt;&lt;/i&gt; Status Waktu&lt;/label&gt;\n
+                    &lt;select name="tenggat" id="filter-tenggat" class="filter-select" onchange="this.form.submit()"&gt;\n
+                        &lt;option value="semua" selected&gt;Semua Status&lt;/option&gt;\n
+                        &lt;option value="buka" &gt;Pendaftaran Buka&lt;/option&gt;\n
+                        &lt;option value="segera" &gt;Segera Berakhir (≤ 7 Hari)&lt;/option&gt;\n
+                        &lt;option value="tutup" &gt;Pendaftaran Tutup&lt;/option&gt;\n
+                    &lt;/select&gt;\n
+                &lt;/div&gt;\n
+            &lt;/div&gt;\n
+\n
+            &lt;div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;"&gt;\n
+                &lt;a href="http://localhost:8000/lomba" class="btn btn-secondary btn-sm"&gt;\n
+                    &lt;i class="bi bi-arrow-counterclockwise"&gt;&lt;/i&gt; Reset Filter\n
+                &lt;/a&gt;\n
+                &lt;button type="submit" class="btn btn-primary btn-sm"&gt;\n
+                    &lt;i class="bi bi-funnel-fill"&gt;&lt;/i&gt; Terapkan Pencarian\n
+                &lt;/button&gt;\n
+            &lt;/div&gt;\n
+        &lt;/form&gt;\n
+    &lt;/div&gt;\n
+\n
+    &lt;!-- Result Meta &amp; Active Chips --&gt;\n
+    &lt;div class="result-bar"&gt;\n
+        &lt;div&gt;\n
+            Menampilkan &lt;strong&gt;0 - 0&lt;/strong&gt; dari total &lt;strong&gt;0&lt;/strong&gt; lomba terverifikasi\n
+        &lt;/div&gt;\n
+\n
+        &lt;div class="filter-chips"&gt;\n
+            \n
+            \n
+            \n
+            \n
+            \n
+            \n
+                    &lt;/div&gt;\n
+    &lt;/div&gt;\n
+\n
+    &lt;!-- Grid Kartu Lomba --&gt;\n
+            &lt;!-- Empty State --&gt;\n
+        &lt;div class="empty-state-wrap"&gt;\n
+            &lt;div class="empty-icon"&gt;\n
+                &lt;i class="bi bi-search"&gt;&lt;/i&gt;\n
+            &lt;/div&gt;\n
+            &lt;h3 style="font-size: 1.25rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px;"&gt;\n
+                Tidak Ditemukan Lomba yang Sesuai\n
+            &lt;/h3&gt;\n
+            &lt;p style="font-size: 0.9rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 20px; line-height: 1.6;"&gt;\n
+                Kriteria pencarian atau kombinasi filter Anda saat ini tidak menghasilkan kompetisi. Silakan coba gunakan kata kunci lain atau bersihkan filter.\n
+            &lt;/p&gt;\n
+            &lt;a href="http://localhost:8000/lomba" class="btn btn-primary"&gt;\n
+                &lt;i class="bi bi-arrow-counterclockwise"&gt;&lt;/i&gt; Bersihkan Semua Filter\n
+            &lt;/a&gt;\n
+        &lt;/div&gt;\n
+        &lt;/div&gt;\n
+\n
+            &lt;/div&gt;\n
+    &lt;/main&gt;\n
+\n
+    &lt;!-- Site Footer (Guest &amp; Authenticated Component) --&gt;\n
+    &lt;footer class="w-full mt-auto relative bg-[linear-gradient(135deg,#0F2744_0%,#142F5B_50%,#1E3A8A_100%)] text-slate-300 border-t border-white/12 pt-12 pb-6 text-[0.88rem]"&gt;\n
+    &lt;div class="w-full max-w-[1280px] mx-auto px-5 max-[480px]:px-3.5"&gt;\n
+        &lt;!-- 3-Column Layout --&gt;\n
+        &lt;div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1.15fr] gap-7 lg:gap-10 pb-8"&gt;\n
+            &lt;!-- Kolom 1 – Identitas Sistem --&gt;\n
+            &lt;div&gt;\n
+                &lt;a href="http://localhost:8000" class="inline-flex items-center gap-2.5 text-white text-[1.25rem] font-extrabold tracking-[-0.5px] no-underline hover:opacity-95 transition-opacity mb-3"&gt;\n
+                    &lt;img src="http://localhost:8000/images/logo-ruanglombajti.png"\n
+                         alt="Logo RuangLombaJTI"\n
+                         class="w-8 h-8 object-contain drop-shadow-[0_0_8px_rgba(96,165,250,0.45)]"&gt;\n
+                    &lt;span&gt;RuangLomba&lt;span class="text-[#60A5FA]"&gt;JTI&lt;/span&gt;&lt;/span&gt;\n
+                &lt;/a&gt;\n
+                &lt;p class="text-xs sm:text-sm text-white/80 leading-relaxed max-w-lg mt-2 mb-0"&gt;\n
+                    Sistem Informasi Pengelolaan Lomba, Pembentukan Tim, dan Pembimbingan serta Monitoring Progres Lomba Mahasiswa Jurusan Teknologi Informasi Politeknik Negeri Malang.\n
+                &lt;/p&gt;\n
+            &lt;/div&gt;\n
+\n
+            &lt;!-- Kolom 2 – Navigasi Sistem --&gt;\n
+            &lt;div&gt;\n
+                &lt;h4 class="text-[0.82rem] font-bold uppercase tracking-[0.05em] text-white mb-3.5"&gt;\n
+                    Navigasi Sistem\n
+                &lt;/h4&gt;\n
+                &lt;ul class="flex flex-col gap-2.5 list-none p-0 m-0"&gt;\n
+                    &lt;li&gt;\n
+                        &lt;a href="http://localhost:8000" class="text-slate-300 hover:text-white hover:translate-x-[3px] inline-flex items-center gap-2 text-[0.86rem] transition-all duration-200 no-underline"&gt;\n
+                            &lt;i class="bi bi-chevron-right text-[11px] text-blue-300"&gt;&lt;/i&gt;\n
+                            &lt;span&gt;Dashboard Analitik&lt;/span&gt;\n
+                        &lt;/a&gt;\n
+                    &lt;/li&gt;\n
+                    &lt;li&gt;\n
+                        &lt;a href="http://localhost:8000/login" class="text-slate-300 hover:text-white hover:translate-x-[3px] inline-flex items-center gap-2 text-[0.86rem] transition-all duration-200 no-underline"&gt;\n
+                            &lt;i class="bi bi-chevron-right text-[11px] text-blue-300"&gt;&lt;/i&gt;\n
+                            &lt;span&gt;Masuk Sistem&lt;/span&gt;\n
+                        &lt;/a&gt;\n
+                    &lt;/li&gt;\n
+                    &lt;li&gt;\n
+                        &lt;a href="http://localhost:8000/register" class="text-slate-300 hover:text-white hover:translate-x-[3px] inline-flex items-center gap-2 text-[0.86rem] transition-all duration-200 no-underline"&gt;\n
+                            &lt;i class="bi bi-chevron-right text-[11px] text-blue-300"&gt;&lt;/i&gt;\n
+                            &lt;span&gt;Pendaftaran Akun&lt;/span&gt;\n
+                        &lt;/a&gt;\n
+                    &lt;/li&gt;\n
+                &lt;/ul&gt;\n
+            &lt;/div&gt;\n
+\n
+            &lt;!-- Kolom 3 – Informasi --&gt;\n
+            &lt;div&gt;\n
+                &lt;h4 class="text-[0.82rem] font-bold uppercase tracking-[0.05em] text-white mb-3.5"&gt;\n
+                    Informasi\n
+                &lt;/h4&gt;\n
+                &lt;div class="space-y-1.5 text-[0.86rem] leading-[1.6]"&gt;\n
+                    &lt;p class="font-semibold text-white m-0"&gt;\n
+                        Jurusan Teknologi Informasi\n
+                    &lt;/p&gt;\n
+                    &lt;p class="text-white/85 m-0"&gt;\n
+                        Politeknik Negeri Malang\n
+                    &lt;/p&gt;\n
+                    &lt;div class="flex items-start gap-2 pt-1 text-xs text-white/80 leading-normal"&gt;\n
+                        &lt;i class="bi bi-geo-alt text-blue-400 mt-0.5 shrink-0"&gt;&lt;/i&gt;\n
+                        &lt;span&gt;Gedung Sipil &amp;amp; JTI Polinema, Jl. Soekarno-Hatta No. 9, Malang.&lt;/span&gt;\n
+                    &lt;/div&gt;\n
+\n
+                    &lt;!-- Tautan Resmi Terverifikasi --&gt;\n
+                    &lt;div class="pt-2 flex flex-col gap-1.5"&gt;\n
+                        &lt;a href="https://www.polinema.ac.id" target="_blank" rel="noopener noreferrer"\n
+                           class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white text-[0.82rem] transition-colors duration-200 no-underline"\n
+                           title="Buka Website Resmi Politeknik Negeri Malang"&gt;\n
+                            &lt;i class="bi bi-globe2 text-blue-300 text-[11px]"&gt;&lt;/i&gt;\n
+                            &lt;span&gt;Website Polinema&lt;/span&gt;\n
+                            &lt;i class="bi bi-box-arrow-up-right text-[10px] text-blue-300/80 ml-0.5"&gt;&lt;/i&gt;\n
+                        &lt;/a&gt;\n
+                        &lt;a href="https://jti.polinema.ac.id" target="_blank" rel="noopener noreferrer"\n
+                           class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white text-[0.82rem] transition-colors duration-200 no-underline"\n
+                           title="Buka Website Resmi Jurusan Teknologi Informasi Polinema"&gt;\n
+                            &lt;i class="bi bi-link-45deg text-blue-300 text-[13px]"&gt;&lt;/i&gt;\n
+                            &lt;span&gt;Website JTI Polinema&lt;/span&gt;\n
+                            &lt;i class="bi bi-box-arrow-up-right text-[10px] text-blue-300/80 ml-0.5"&gt;&lt;/i&gt;\n
+                        &lt;/a&gt;\n
+                    &lt;/div&gt;\n
+                &lt;/div&gt;\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+\n
+        &lt;!-- Bagian Copyright --&gt;\n
+        &lt;div class="border-t border-white/10 pt-5 mt-2 flex flex-col min-[481px]:flex-row items-center justify-between gap-2 text-[0.8rem] text-white/70 text-center min-[481px]:text-left"&gt;\n
+            &lt;div&gt;\n
+                &amp;copy; 2026 RuangLombaJTI &amp;middot; Politeknik Negeri Malang. All rights reserved.\n
+            &lt;/div&gt;\n
+            &lt;div class="text-[11px] text-white/60"&gt;\n
+                Jurusan Teknologi Informasi &amp;middot; Polinema\n
+            &lt;/div&gt;\n
+        &lt;/div&gt;\n
+    &lt;/div&gt;\n
+&lt;/footer&gt;\n
+\n
+    &lt;script&gt;\n
+        document.addEventListener('DOMContentLoaded', function () {\n
+            const dropdown = document.getElementById('topbarUserDropdown');\n
+            const chipBtn = document.getElementById('topbarUserChipBtn');\n
+            const menu = document.getElementById('topbarUserMenu');\n
+            const linkKataSandi = document.getElementById('topbarLinkKataSandi');\n
+\n
+            if (!dropdown || !chipBtn || !menu) return;\n
+\n
+            function closeDropdown() {\n
+                menu.classList.remove('open');\n
+                chipBtn.setAttribute('aria-expanded', 'false');\n
+            }\n
+\n
+            chipBtn.addEventListener('click', function (e) {\n
+                e.stopPropagation();\n
+                const isOpen = menu.classList.toggle('open');\n
+                chipBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');\n
+            });\n
+\n
+            if (linkKataSandi) {\n
+                linkKataSandi.addEventListener('click', function () {\n
+                    closeDropdown();\n
+                });\n
+            }\n
+\n
+            document.addEventListener('click', function (e) {\n
+                if (!dropdown.contains(e.target)) {\n
+                    closeDropdown();\n
+                }\n
+            });\n
+\n
+            document.addEventListener('keydown', function (e) {\n
+                if (e.key === 'Escape') {\n
+                    closeDropdown();\n
+                }\n
+            });\n
+\n
+            // Mobile Navigation Toggle\n
+            const mobileNavToggle = document.getElementById('mobileNavToggle');\n
+            const navLinks = document.querySelector('.nav-links');\n
+\n
+            if (mobileNavToggle &amp;&amp; navLinks) {\n
+                mobileNavToggle.addEventListener('click', function (e) {\n
+                    e.stopPropagation();\n
+                    const isOpen = navLinks.classList.toggle('mobile-open');\n
+                    const icon = mobileNavToggle.querySelector('i');\n
+                    if (icon) {\n
+                        if (isOpen) {\n
+                            icon.classList.remove('bi-list');\n
+                            icon.classList.add('bi-x-lg');\n
+                        } else {\n
+                            icon.classList.remove('bi-x-lg');\n
+                            icon.classList.add('bi-list');\n
+                        }\n
+                    }\n
+                });\n
+\n
+                document.addEventListener('click', function (e) {\n
+                    if (!navLinks.contains(e.target) &amp;&amp; !mobileNavToggle.contains(e.target)) {\n
+                        navLinks.classList.remove('mobile-open');\n
+                        const icon = mobileNavToggle.querySelector('i');\n
+                        if (icon) {\n
+                            icon.classList.remove('bi-x-lg');\n
+                            icon.classList.add('bi-list');\n
+                        }\n
+                    }\n
+                });\n
+\n
+                navLinks.querySelectorAll('.nav-link').forEach(function (link) {\n
+                    link.addEventListener('click', function () {\n
+                        navLinks.classList.remove('mobile-open');\n
+                        const icon = mobileNavToggle.querySelector('i');\n
+                        if (icon) {\n
+                            icon.classList.remove('bi-x-lg');\n
+                            icon.classList.add('bi-list');\n
+                        }\n
+                    });\n
+                });\n
+            }\n
+        });\n
+    &lt;/script&gt;\n
+    &lt;script&gt;\n
+    /**\n
+     * Fallback handler apabila poster lomba gagal dimuat dari server/URL eksternal.\n
+     * Otomatis menyembunyikan media container dan menampilkan fallback placeholder.\n
+     */\n
+    function handlePosterError(img) {\n
+        if (!img) return;\n
+        const card = img.closest('.lomba-poster-card');\n
+        if (!card) return;\n
+        const media = card.querySelector('.lomba-poster-media');\n
+        const fallback = card.querySelector('.lomba-poster-fallback');\n
+        if (media) {\n
+            media.style.display = 'none';\n
+        }\n
+        if (fallback) {\n
+            fallback.style.display = 'flex';\n
+        }\n
+    }\n
+&lt;/script&gt;\n
+&lt;/body&gt;\n
+&lt;/html&gt;' [UTF-8](length: 54840) does not contain "Lomba Kredibilitas Diragukan 2026" [ASCII](length: 33).
+&#13;
+C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:812
+C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php:295</failure>
+      </testcase>
+      <testcase name="test_e2e_sinkronisasi_kuota_dosen_penuh_menolak_tim_lalu_berhasil_setelah_kuota_dinaikkan" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" line="334" class="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" classname="Tests.Feature.Integration.SiklusLanjutanIntegrasiTest" assertions="17" time="0.128300"/>
+      <testcase name="test_e2e_rekomendasi_gemini_sukses_cache_fallback_error_dan_invalidasi_saat_update_profil" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" line="438" class="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" classname="Tests.Feature.Integration.SiklusLanjutanIntegrasiTest" assertions="18" time="0.283874"/>
+      <testcase name="test_e2e_batas_kuota_tim_pelonggaran_anggota_dan_lamaran_ulang_hapus_cv_lama" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" line="536" class="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" classname="Tests.Feature.Integration.SiklusLanjutanIntegrasiTest" assertions="28" time="0.145241"/>
+      <testcase name="test_e2e_penguncian_kompetisi_selesai_blokir_logbook_progres_rab_dan_sinkron_analitik_profil" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusLanjutanIntegrasiTest.php" line="646" class="Tests\Feature\Integration\SiklusLanjutanIntegrasiTest" classname="Tests.Feature.Integration.SiklusLanjutanIntegrasiTest" assertions="33" time="0.313611"/>
+    </testsuite>
+    <testsuite name="Tests\Feature\Integration\SiklusPengajuanRabTest" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusPengajuanRabTest.php" tests="3" assertions="25" errors="0" failures="0" skipped="0" time="1.489178">
+      <testcase name="test_e2e_progres_semifinal_disetujui_dosen_membuka_rab_hingga_revisi_dan_persetujuan" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusPengajuanRabTest.php" line="81" class="Tests\Feature\Integration\SiklusPengajuanRabTest" classname="Tests.Feature.Integration.SiklusPengajuanRabTest" assertions="11" time="0.159368"/>
+      <testcase name="test_e2e_isolasi_keamanan_lintas_aktor_pada_cv_bukti_progres_dan_profil_pelamar" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusPengajuanRabTest.php" line="237" class="Tests\Feature\Integration\SiklusPengajuanRabTest" classname="Tests.Feature.Integration.SiklusPengajuanRabTest" assertions="8" time="0.169072"/>
+      <testcase name="test_e2e_login_throttle_rate_limiting_melindungi_brute_force" file="C:\Users\nadia\Herd\PBL_KEL4_RuangLombaJTI\tests\Feature\Integration\SiklusPengajuanRabTest.php" line="349" class="Tests\Feature\Integration\SiklusPengajuanRabTest" classname="Tests.Feature.Integration.SiklusPengajuanRabTest" assertions="6" time="1.160738"/>
+    </testsuite>
+  </testsuite>
+</testsuites>
