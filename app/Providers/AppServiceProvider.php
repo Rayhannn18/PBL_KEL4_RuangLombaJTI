@@ -9,6 +9,7 @@ use App\Models\ProgresBabak;
 use App\Models\Tim;
 use App\Models\User;
 use App\Policies\ProgresBabakPolicy;
+use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -22,7 +23,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        if ($this->app->runningInConsole() && class_exists(ServeCommand::class)) {
+            ServeCommand::$passthroughVariables = array_values(array_unique([
+                ...ServeCommand::$passthroughVariables,
+                'TMP',
+                'TEMP',
+                'TMPDIR',
+                'USERPROFILE',
+                'LOCALAPPDATA',
+            ]));
+        }
     }
 
     /**

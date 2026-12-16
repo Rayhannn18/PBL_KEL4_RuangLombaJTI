@@ -383,6 +383,31 @@ class LombaController extends Controller
     }
 
     /**
+     * Tampilkan berkas Pamflet / Poster Lomba langsung melalui Laravel agar tidak tergantung symlink storage
+     */
+    public function viewPoster($id)
+    {
+        $lomba = Lomba::findOrFail($id);
+        $asset = $lomba->resolvePosterAsset();
+
+        if (! $asset) {
+            abort(404, 'Pamflet lomba tidak ditemukan.');
+        }
+
+        if ($asset['type'] === 'url') {
+            return redirect()->away($asset['value']);
+        }
+
+        $fullPath = $asset['type'] === 'storage'
+            ? Storage::disk('public')->path($asset['value'])
+            : public_path($asset['value']);
+
+        return response()->file($fullPath, [
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
+    /**
      * Tampilkan berkas Buku Panduan Lomba (Guidebook PDF) secara inline di browser
      */
     public function viewPedoman($id)

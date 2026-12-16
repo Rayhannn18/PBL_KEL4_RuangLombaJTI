@@ -14,5 +14,6 @@ cmds = [
 [phases.build]
 cmds = [
     "...",
+    "php artisan storage:link --force || true",
     "npm run build"
 ]

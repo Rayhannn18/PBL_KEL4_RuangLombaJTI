@@ -5,12 +5,14 @@ namespace App\Http\Requests\Admin;
 use App\Enums\ModePelaksanaan;
 use App\Enums\TingkatLomba;
 use App\Enums\TipePeserta;
+use App\Http\Requests\Admin\Concerns\FormatsUploadErrors;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class UpdateLombaRequest extends FormRequest
 {
+    use FormatsUploadErrors;
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -102,9 +104,11 @@ class UpdateLombaRequest extends FormRequest
             'poster.image' => 'Pamflet lomba harus berupa file gambar.',
             'poster.mimes' => 'Format file pamflet harus berupa JPG, JPEG, atau PNG.',
             'poster.max' => 'Ukuran file pamflet maksimal 2 MB.',
+            'poster.uploaded' => $this->uploadFailureMessage('poster', 'Pamflet lomba', 'maksimal 2 MB'),
             'buku_pedoman.file' => 'Buku panduan harus berupa file dokumen yang valid.',
             'buku_pedoman.mimes' => 'Format file buku panduan harus berupa PDF.',
             'buku_pedoman.max' => 'Ukuran file buku panduan maksimal 10 MB.',
+            'buku_pedoman.uploaded' => $this->uploadFailureMessage('buku_pedoman', 'Buku panduan', 'maksimal 10 MB'),
         ];
     }
 }

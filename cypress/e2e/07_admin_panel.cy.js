@@ -43,6 +43,18 @@ describe('E2E - Admin Control Panel & Manajemen Entitas (Admin JTI)', () => {
 
         cy.get('#modalTambahLomba').contains('button', 'Simpan & Publikasikan').click();
         cy.contains('COMPFEST UI Cypress Championship').should('be.visible');
+
+        // Verifikasi poster termuat sempurna pada Modal Detail Informasi Lomba melalui route /lomba/{id}/poster
+        cy.contains('tr', 'COMPFEST UI Cypress Championship').within(() => {
+            cy.get('button[title="Lihat Detail Lomba"]').click();
+        });
+        cy.get('#modalPreviewLomba').should('be.visible');
+        cy.get('#previewLombaContent img[src*="/poster"]')
+            .should('be.visible')
+            .and(($img) => {
+                expect($img[0].naturalWidth).to.be.greaterThan(0);
+            });
+        cy.get('#modalPreviewLomba .modal-close').click();
     });
 
     it('TC_E2E_ADM_003: Admin dapat memverifikasi pengajuan lomba yang masih berstatus Menunggu', () => {

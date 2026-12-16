@@ -69,6 +69,7 @@ Route::post('/lomba', [LombaController::class, 'store'])
     ->middleware(['auth', 'mahasiswa', 'throttle:5,1'])
     ->name('lomba.store');
 Route::get('/lomba/{id}', [LombaController::class, 'show'])->name('lomba.show')->whereNumber('id');
+Route::get('/lomba/{id}/poster', [LombaController::class, 'viewPoster'])->name('lomba.poster')->whereNumber('id');
 Route::get('/lomba/{id}/pedoman', [LombaController::class, 'downloadPedoman'])->name('lomba.pedoman.download')->whereNumber('id');
 Route::get('/lomba/{id}/pedoman/view', [LombaController::class, 'viewPedoman'])->name('lomba.pedoman.view')->whereNumber('id');
 

@@ -230,7 +230,12 @@ class Lomba extends Model
         };
     }
 
-    public function getPosterUrlAttribute(): ?string
+    /**
+     * Resolve local disk or URL source for the competition poster.
+     *
+     * @return array{type: 'storage'|'public'|'url', value: string}|null
+     */
+    public function resolvePosterAsset(): ?array
     {
         if ($this->poster_path) {
             $path = ltrim($this->poster_path, '/');
@@ -238,26 +243,46 @@ class Lomba extends Model
                 $path = substr($path, 8);
             }
             if (Storage::disk('public')->exists($path)) {
-                return asset('storage/'.$path);
+                return ['type' => 'storage', 'value' => $path];
             }
         }
 
         if ($this->poster) {
             if (filter_var($this->poster, FILTER_VALIDATE_URL)) {
-                return $this->poster;
+                return ['type' => 'url', 'value' => $this->poster];
             }
             if (Storage::disk('public')->exists('lomba/poster/'.$this->poster)) {
-                return asset('storage/lomba/poster/'.$this->poster);
+                return ['type' => 'storage', 'value' => 'lomba/poster/'.$this->poster];
             }
             if (Storage::disk('public')->exists($this->poster)) {
-                return asset('storage/'.$this->poster);
+                return ['type' => 'storage', 'value' => $this->poster];
             }
             if (file_exists(public_path('images/poster/'.$this->poster))) {
-                return asset('images/poster/'.$this->poster);
+                return ['type' => 'public', 'value' => 'images/poster/'.$this->poster];
             }
         }
 
         return null;
+    }
+
+    public function getPosterUrlAttribute(): ?string
+    {
+        $asset = $this->resolvePosterAsset();
+        if (! $asset) {
+            return null;
+        }
+
+        if ($asset['type'] === 'url') {
+            return $asset['value'];
+        }
+
+        if ($asset['type'] === 'storage') {
+            return $this->id_lomba
+                ? route('lomba.poster', $this->id_lomba)
+                : asset('storage/'.$asset['value']);
+        }
+
+        return asset($asset['value']);
     }
 
     public function getBukuPedomanUrlAttribute(): ?string

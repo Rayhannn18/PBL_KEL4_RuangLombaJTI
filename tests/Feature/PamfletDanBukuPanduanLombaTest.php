@@ -172,7 +172,7 @@ class PamfletDanBukuPanduanLombaTest extends TestCase
 
         // Menampilkan Pamflet Resmi
         $response->assertSee('Pamflet Resmi Lomba');
-        $response->assertSee(Storage::disk('public')->url($pamfletPath));
+        $response->assertSee(route('lomba.poster', $lomba->id_lomba));
 
         // Menampilkan Bagian Buku Panduan Lomba
         $response->assertSee('Buku Panduan Lomba');
@@ -492,5 +492,85 @@ class PamfletDanBukuPanduanLombaTest extends TestCase
         $resB->assertOk();
         $resB->assertDontSee($lombaA->poster_url);
         $resB->assertDontSee('Pamflet Resmi Lomba');
+    }
+
+    /**
+     * 10. Route /lomba/{id}/poster menyajikan gambar langsung dari storage public tanpa bergantung symlink.
+     */
+    public function test_route_view_poster_menyajikan_gambar_lomba_dan_404_jika_kosong(): void
+    {
+        Storage::fake('public');
+        $pamfletPath = UploadedFile::fake()->image('poster_uji.png', 400, 400)->store('lomba/poster', 'public');
+
+        $lombaDenganPoster = Lomba::create([
+            'nama_lomba' => 'Kompetisi Poster Route Test',
+            'kategori' => 'Software Development',
+            'tingkat' => 'Nasional',
+            'tipe_peserta' => 'Kelompok',
+            'mode_pelaksanaan' => 'Online',
+            'penyelenggara' => 'JTI Polinema',
+            'tenggat' => now()->addDays(15)->toDateString(),
+            'biaya' => 0,
+            'tautan_daftar' => 'https://example.com/poster-route',
+            'deskripsi' => 'Deskripsi.',
+            'persyaratan' => 'Persyaratan.',
+            'benefit' => 'Benefit.',
+            'status_verifikasi' => 'terverifikasi',
+            'poster_path' => $pamfletPath,
+        ]);
+
+        $lombaTanpaPoster = Lomba::create([
+            'nama_lomba' => 'Kompetisi Tanpa Poster',
+            'kategori' => 'UI/UX Design',
+            'tingkat' => 'Nasional',
+            'tipe_peserta' => 'Individu',
+            'mode_pelaksanaan' => 'Online',
+            'penyelenggara' => 'JTI Polinema',
+            'tenggat' => now()->addDays(15)->toDateString(),
+            'biaya' => 0,
+            'tautan_daftar' => 'https://example.com/no-poster',
+            'deskripsi' => 'Deskripsi.',
+            'persyaratan' => 'Persyaratan.',
+            'benefit' => 'Benefit.',
+            'status_verifikasi' => 'terverifikasi',
+            'poster_path' => null,
+        ]);
+
+        $this->assertEquals(route('lomba.poster', $lombaDenganPoster->id_lomba), $lombaDenganPoster->poster_url);
+        $this->get(route('lomba.poster', $lombaDenganPoster->id_lomba))->assertOk();
+        $this->get(route('lomba.poster', $lombaTanpaPoster->id_lomba))->assertNotFound();
+    }
+
+    /**
+     * 11. Batas ukuran upload Admin menerima gambar tepat 2 MB (2048 KB) dan PDF tepat 10 MB (10240 KB).
+     */
+    public function test_admin_dapat_unggah_poster_2mb_dan_pedoman_10mb(): void
+    {
+        Storage::fake('public');
+        $this->loginAdmin();
+
+        $poster2Mb = UploadedFile::fake()->image('poster_2mb.png', 200, 200)->size(2048);
+        $pedoman10Mb = UploadedFile::fake()->create('pedoman_10mb.pdf', 10240, 'application/pdf');
+
+        $response = $this->post(route('admin.lomba.store'), [
+            'nama_lomba' => 'Lomba Batas Maksimal 2MB dan 10MB',
+            'kategori' => 'Software Development',
+            'tingkat' => 'Nasional',
+            'tipe_peserta' => 'Kelompok',
+            'mode_pelaksanaan' => 'Online',
+            'penyelenggara' => 'JTI Polinema',
+            'tenggat' => now()->addDays(30)->toDateString(),
+            'biaya' => 0,
+            'tautan_daftar' => 'https://example.com/max-upload',
+            'deskripsi' => 'Uji batas ukuran gambar 2 MB dan PDF 10 MB.',
+            'persyaratan' => 'Mahasiswa aktif.',
+            'benefit' => 'Sertifikat.',
+            'poster' => $poster2Mb,
+            'buku_pedoman' => $pedoman10Mb,
+        ]);
+
+        $response->assertRedirect(route('admin.index', ['tab' => 'lomba']));
+        $response->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('lomba', ['nama_lomba' => 'Lomba Batas Maksimal 2MB dan 10MB']);
     }
 }
