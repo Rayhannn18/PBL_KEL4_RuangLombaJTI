@@ -385,7 +385,7 @@ class LombaController extends Controller
     /**
      * Tampilkan berkas Pamflet / Poster Lomba langsung melalui Laravel agar tidak tergantung symlink storage
      */
-    public function viewPoster($id)
+    public function viewPoster(Request $request, $id)
     {
         $lomba = Lomba::findOrFail($id);
         $asset = $lomba->resolvePosterAsset();
@@ -402,8 +402,12 @@ class LombaController extends Controller
             ? Storage::disk('public')->path($asset['value'])
             : public_path($asset['value']);
 
+        $cacheControl = $request->filled('v')
+            ? 'public, max-age=86400'
+            : 'no-cache, must-revalidate';
+
         return response()->file($fullPath, [
-            'Cache-Control' => 'public, max-age=86400',
+            'Cache-Control' => $cacheControl,
         ]);
     }
 

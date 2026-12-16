@@ -53,8 +53,34 @@ describe('E2E - Admin Control Panel & Manajemen Entitas (Admin JTI)', () => {
             .should('be.visible')
             .and(($img) => {
                 expect($img[0].naturalWidth).to.be.greaterThan(0);
+            })
+            .invoke('attr', 'src')
+            .then((oldPosterSrc) => {
+                expect(oldPosterSrc).to.include('?v=');
+                cy.get('#modalPreviewLomba .modal-close').click();
+
+                // Pastikan mengganti pamflet lewat modal Edit langsung mengubah cache-buster (?v=)
+                cy.contains('tr', 'COMPFEST UI Cypress Championship').within(() => {
+                    cy.get('button[title="Ubah Data Lomba"]').click();
+                });
+                cy.get('#modalEditLomba').should('be.visible');
+                cy.get('#edit_lomba_poster').selectFile('cypress/fixtures/sample-pamflet.png', { force: true });
+                cy.get('#modalEditLomba').contains('button', 'Simpan Perubahan').click();
+                cy.contains('berhasil diperbarui').should('be.visible');
+
+                cy.contains('tr', 'COMPFEST UI Cypress Championship').within(() => {
+                    cy.get('button[title="Lihat Detail Lomba"]').click();
+                });
+                cy.get('#modalPreviewLomba').should('be.visible');
+                cy.get('#previewLombaContent img[src*="/poster"]')
+                    .should('be.visible')
+                    .and(($newImg) => {
+                        expect($newImg[0].naturalWidth).to.be.greaterThan(0);
+                        expect($newImg.attr('src')).to.include('?v=');
+                        expect($newImg.attr('src')).to.not.equal(oldPosterSrc);
+                    });
+                cy.get('#modalPreviewLomba .modal-close').click();
             });
-        cy.get('#modalPreviewLomba .modal-close').click();
     });
 
     it('TC_E2E_ADM_003: Admin dapat memverifikasi pengajuan lomba yang masih berstatus Menunggu', () => {

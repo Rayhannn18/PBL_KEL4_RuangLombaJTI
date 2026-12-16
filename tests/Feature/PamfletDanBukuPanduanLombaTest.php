@@ -536,8 +536,15 @@ class PamfletDanBukuPanduanLombaTest extends TestCase
             'poster_path' => null,
         ]);
 
-        $this->assertEquals(route('lomba.poster', $lombaDenganPoster->id_lomba), $lombaDenganPoster->poster_url);
-        $this->get(route('lomba.poster', $lombaDenganPoster->id_lomba))->assertOk();
+        $this->assertStringStartsWith(route('lomba.poster', $lombaDenganPoster->id_lomba).'?v=', (string) $lombaDenganPoster->poster_url);
+        $versionedResponse = $this->get($lombaDenganPoster->poster_url);
+        $versionedResponse->assertOk();
+        $this->assertStringContainsString('max-age=86400', (string) $versionedResponse->headers->get('Cache-Control'));
+
+        $unversionedResponse = $this->get(route('lomba.poster', $lombaDenganPoster->id_lomba));
+        $unversionedResponse->assertOk();
+        $this->assertStringContainsString('no-cache', (string) $unversionedResponse->headers->get('Cache-Control'));
+
         $this->get(route('lomba.poster', $lombaTanpaPoster->id_lomba))->assertNotFound();
     }
 
@@ -572,5 +579,78 @@ class PamfletDanBukuPanduanLombaTest extends TestCase
         $response->assertRedirect(route('admin.index', ['tab' => 'lomba']));
         $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('lomba', ['nama_lomba' => 'Lomba Batas Maksimal 2MB dan 10MB']);
+    }
+
+    /**
+     * 12. Mengganti pamflet lomba mengubah query cache-buster (?v=) pada poster_url
+     *     dan route tanpa ?v= memakai no-cache agar gambar baru langsung tampil.
+     */
+    public function test_mengganti_pamflet_lomba_mengubah_url_cache_buster_dan_menyajikan_gambar_baru(): void
+    {
+        Storage::fake('public');
+        $this->loginAdmin();
+
+        $oldPoster = UploadedFile::fake()->image('poster_lama.png', 120, 120);
+        $oldPosterPath = $oldPoster->store('lomba/poster', 'public');
+
+        $lomba = Lomba::create([
+            'nama_lomba' => 'Lomba Uji Cache Buster Poster',
+            'kategori' => 'Software Development',
+            'tingkat' => 'Nasional',
+            'tipe_peserta' => 'Kelompok',
+            'mode_pelaksanaan' => 'Online',
+            'penyelenggara' => 'JTI Polinema',
+            'tenggat' => now()->addDays(20)->toDateString(),
+            'biaya' => 0,
+            'tautan_daftar' => 'https://example.com/cache-buster',
+            'deskripsi' => 'Deskripsi awal.',
+            'persyaratan' => 'Persyaratan awal.',
+            'benefit' => 'Benefit awal.',
+            'status_verifikasi' => 'terverifikasi',
+            'poster_path' => $oldPosterPath,
+        ]);
+
+        $oldPosterUrl = $lomba->poster_url;
+        $this->assertNotNull($oldPosterUrl);
+        $this->assertStringStartsWith(route('lomba.poster', $lomba->id_lomba).'?v=', $oldPosterUrl);
+
+        $newPoster = UploadedFile::fake()->image('poster_baru.png', 320, 240);
+
+        $response = $this->put(route('admin.lomba.update', $lomba->id_lomba), [
+            'nama_lomba' => $lomba->nama_lomba,
+            'kategori' => $lomba->kategori,
+            'tingkat' => $lomba->tingkat,
+            'tipe_peserta' => $lomba->tipe_peserta,
+            'mode_pelaksanaan' => $lomba->mode_pelaksanaan,
+            'penyelenggara' => $lomba->penyelenggara,
+            'tenggat' => $lomba->tenggat->toDateString(),
+            'biaya' => 0,
+            'tautan_daftar' => $lomba->tautan_daftar,
+            'deskripsi' => $lomba->deskripsi,
+            'persyaratan' => $lomba->persyaratan,
+            'benefit' => $lomba->benefit,
+            'status_verifikasi' => 'terverifikasi',
+            'poster' => $newPoster,
+        ]);
+
+        $response->assertRedirect(route('admin.index', ['tab' => 'lomba']));
+        $response->assertSessionHas('success');
+
+        $lomba->refresh();
+        $newPosterUrl = $lomba->poster_url;
+
+        $this->assertNotEquals($oldPosterUrl, $newPosterUrl);
+        $this->assertStringStartsWith(route('lomba.poster', $lomba->id_lomba).'?v=', $newPosterUrl);
+
+        $expectedNewSize = Storage::disk('public')->size($lomba->poster_path);
+
+        $versionedResponse = $this->get($newPosterUrl);
+        $versionedResponse->assertOk();
+        $this->assertSame((string) $expectedNewSize, (string) $versionedResponse->headers->get('Content-Length'));
+
+        $unversionedResponse = $this->get(route('lomba.poster', $lomba->id_lomba));
+        $unversionedResponse->assertOk();
+        $this->assertStringContainsString('no-cache', (string) $unversionedResponse->headers->get('Cache-Control'));
+        $this->assertSame((string) $expectedNewSize, (string) $unversionedResponse->headers->get('Content-Length'));
     }
 }

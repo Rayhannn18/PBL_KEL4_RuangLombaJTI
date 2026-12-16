@@ -277,9 +277,13 @@ class Lomba extends Model
         }
 
         if ($asset['type'] === 'storage') {
-            return $this->id_lomba
-                ? route('lomba.poster', $this->id_lomba)
-                : asset('storage/'.$asset['value']);
+            if (! $this->id_lomba) {
+                return asset('storage/'.$asset['value']);
+            }
+
+            $version = substr(md5($asset['value'].'|'.($this->updated_at?->timestamp ?? '')), 0, 12);
+
+            return route('lomba.poster', [$this->id_lomba, 'v' => $version]);
         }
 
         return asset($asset['value']);
