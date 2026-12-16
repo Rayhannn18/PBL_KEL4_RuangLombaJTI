@@ -1,0 +1,17 @@
+.git
+.github
+.claude
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+node_modules
+vendor
+cypress
+cypress.config.js
+docs
+tests
+database/*.sqlite
+storage/logs/*.log
+public/build
+public/hot
